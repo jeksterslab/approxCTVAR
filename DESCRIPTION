@@ -1,0 +1,33 @@
+Package: approxCTVAR
+Title: Approximate Transformations Between Continuous-Time and
+        Discrete-Time Vector Autoregressive Models
+Version: 0.0.1
+Authors@R: c(
+    person(given = "Ivan Jacob Agaloos",
+           family = "Pesigan",
+           role = c("aut", "cre", "cph"),
+           email = "r.jeksterslab@gmail.com",
+           comment = c(ORCID = "0000-0003-4818-8420"))
+    )
+Description: Converts higher-order continuous-time vector autoregressive
+    models to structural and reduced-form discrete-time vector
+    autoregressive models, and back, using the backward finite-difference
+    approximations in Chow et al. (2023) <isbn:978-1-4625-5072-2>.
+    Interval noise is computed exactly with the matrix exponential
+    functions in 'simStateSpace'.
+URL: https://github.com/jeksterslab/approxCTVAR,
+        https://jeksterslab.github.io/approxCTVAR/
+BugReports: https://github.com/jeksterslab/approxCTVAR/issues
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.3.0)
+Imports: simStateSpace (>= 1.2.17)
+Remotes: jeksterslab/simStateSpace
+Suggests: knitr, rmarkdown, testthat
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1.9000
+NeedsCompilation: no
+Packaged: 2026-11-28 20:07:46 UTC; root
+Author: Ivan Jacob Agaloos Pesigan [aut, cre, cph] (ORCID:
+    <https://orcid.org/0000-0003-4818-8420>)
+Maintainer: Ivan Jacob Agaloos Pesigan <r.jeksterslab@gmail.com>
