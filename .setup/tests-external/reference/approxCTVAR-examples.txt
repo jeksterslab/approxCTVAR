@@ -1,0 +1,488 @@
+# Frozen copies of the roxygen examples (approxCTVAR 0.0.1, 2026-11-24),
+# for test-external-approxCTVAR-reference.R. Do not edit.
+## ---- CTVAR2SVAR
+# Example 1: CTVAR(1) to SVAR(1)
+iota <- c(0.32, 0.23)
+phi <- list(
+  matrix(
+    data = c(
+      -0.10, 0.05,
+      0.05, -0.10
+    ),
+    nrow = 2
+  )
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(x = chol(x = sigma))
+CTVAR2SVAR(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+
+# Example 2: CTVAR(2) to SVAR(2)
+iota <- c(0.32, 0.23)
+phi <- list(
+  matrix(
+    data = c(
+      -0.10, 0.05,
+      0.05, -0.10
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.30, 0.02,
+      0.02, -0.30
+    ),
+    nrow = 2
+  )
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(x = chol(x = sigma))
+CTVAR2SVAR(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+## ---- CTVAR2VAR
+# Example 1: CTVAR(1) to VAR(1)
+iota <- c(0.32, 0.23)
+phi <- list(
+  matrix(
+    data = c(
+      -0.10, 0.05,
+      0.05, -0.10
+    ),
+    nrow = 2
+  )
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(x = chol(x = sigma))
+CTVAR2VAR(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+
+# Example 2: CTVAR(2) to VAR(2)
+iota <- c(0.32, 0.23)
+phi <- list(
+  matrix(
+    data = c(
+      -0.10, 0.05,
+      0.05, -0.10
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.30, 0.02,
+      0.02, -0.30
+    ),
+    nrow = 2
+  )
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(x = chol(x = sigma))
+CTVAR2VAR(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+## ---- SVAR2CTVAR
+# Example 1: SVAR(1) to CTVAR(1)
+alpha_star <- c(0.32, 0.23)
+beta_0_star <- matrix(
+  data = c(
+    -0.10, 0.05,
+    0.05, -0.10
+  ),
+  nrow = 2,
+  ncol = 2
+)
+beta_star <- list(
+  matrix(
+    data = c(
+      1.0, 0.0,
+      0.0, 1.0
+    ),
+    nrow = 2,
+    ncol = 2
+  )
+)
+psi_star <- matrix(
+  data = c(
+    3.06, -0.08,
+    -0.08, 3.58
+  ),
+  nrow = 2,
+  ncol = 2
+)
+psi_star_l <- t(x = chol(x = psi_star))
+SVAR2CTVAR(
+  alpha_star = alpha_star,
+  beta_0_star = beta_0_star,
+  beta_star = beta_star,
+  psi_star_l = psi_star_l,
+  delta_t = 1.0
+)
+
+# For a first-order CTVAR, phi[[1]] is S_0,
+# the continuous-time drift matrix.
+
+# Example 2: SVAR(2) to CTVAR(2)
+alpha <- c(0.10, 0.05)
+beta <- list(
+  matrix(
+    data = c(
+      0.50, 0.10,
+      0.05, 0.40
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.20, 0.05,
+      0.03, -0.15
+    ),
+    nrow = 2
+  )
+)
+psi <- matrix(
+  data = c(
+    0.70, 0.10,
+    0.10, 0.60
+  ),
+  nrow = 2
+)
+psi_l <- t(x = chol(x = psi))
+
+svar <- VAR2SVAR(
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  delta_t = 1.0
+)
+SVAR2CTVAR(
+  alpha_star = svar$alpha_star,
+  beta_0_star = svar$beta_0_star,
+  beta_star = svar$beta_star,
+  psi_star_l = svar$psi_star_l,
+  delta_t = 1.0
+)
+## ---- SVAR2VAR
+# Example 1: SVAR(1) to VAR(1)
+alpha_star <- c(0.31, 0.23)
+
+beta_0_star <- matrix(
+  data = c(
+    -0.10, 0.05,
+    0.05, -0.10
+  ),
+  nrow = 2
+)
+
+beta_star <- list(
+  diag(x = 2)
+)
+
+psi_star <- matrix(
+  data = c(
+    3.06, -0.08,
+    -0.08, 3.58
+  ),
+  nrow = 2
+)
+
+psi_star_l <- t(x = chol(x = psi_star))
+
+out <- SVAR2VAR(
+  alpha_star = alpha_star,
+  beta_0_star = beta_0_star,
+  beta_star = beta_star,
+  psi_star_l = psi_star_l
+)
+
+out$alpha
+out$beta
+out$psi_l
+
+# Example 2: VAR(2) to SVAR(2), then back to VAR(2)
+alpha <- c(0.10, 0.05)
+
+beta <- list(
+  matrix(
+    data = c(
+      0.50, 0.10,
+      0.05, 0.40
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.20, 0.05,
+      0.03, -0.15
+    ),
+    nrow = 2
+  )
+)
+
+psi <- matrix(
+  data = c(
+    0.70, 0.10,
+    0.10, 0.60
+  ),
+  nrow = 2
+)
+
+psi_l <- t(x = chol(x = psi))
+
+svar <- VAR2SVAR(
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  delta_t = 1.0
+)
+
+out <- SVAR2VAR(
+  alpha_star = svar$alpha_star,
+  beta_0_star = svar$beta_0_star,
+  beta_star = svar$beta_star,
+  psi_star_l = svar$psi_star_l
+)
+
+out$alpha
+out$beta
+out$psi_l
+
+# Example 3: SVAR(2) with zero intercept and zero innovation covariance
+alpha_star <- c(0.00, 0.00)
+
+beta_0_star <- matrix(
+  data = c(
+    -3.00, 0.00,
+    0.00, -4.00
+  ),
+  nrow = 2
+)
+
+beta_star <- list(
+  matrix(
+    data = c(
+      2.00, 0.05,
+      0.02, 2.00
+    ),
+    nrow = 2
+  ),
+  -diag(x = 2)
+)
+
+psi_star_l <- matrix(
+  data = 0.0,
+  nrow = 2,
+  ncol = 2
+)
+
+out <- SVAR2VAR(
+  alpha_star = alpha_star,
+  beta_0_star = beta_0_star,
+  beta_star = beta_star,
+  psi_star_l = psi_star_l
+)
+
+out$alpha
+out$beta
+out$psi_l
+## ---- VAR2CTVAR
+# Example 1: VAR(1) to CTVAR(1)
+alpha <- c(0.20, -0.10)
+
+beta <- list(
+  matrix(
+    data = c(
+      0.90, 0.05,
+      0.05, 0.90
+    ),
+    nrow = 2
+  )
+)
+
+psi <- matrix(
+  data = c(
+    1.00, 0.20,
+    0.20, 0.80
+  ),
+  nrow = 2
+)
+
+psi_l <- t(x = chol(x = psi))
+
+VAR2CTVAR(
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  delta_t = 1.0
+)
+
+# For a first-order CTVAR, phi[[1]] is S_0,
+# the continuous-time drift matrix.
+
+# Example 2: VAR(2) to CTVAR(2)
+alpha <- c(0.10, 0.05)
+
+beta <- list(
+  matrix(
+    data = c(
+      0.50, 0.10,
+      0.05, 0.40
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.20, 0.05,
+      0.03, -0.15
+    ),
+    nrow = 2
+  )
+)
+
+psi <- matrix(
+  data = c(
+    0.70, 0.10,
+    0.10, 0.60
+  ),
+  nrow = 2
+)
+
+psi_l <- t(x = chol(x = psi))
+
+VAR2CTVAR(
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  delta_t = 1.0
+)
+
+# For a CTVAR(2), phi is a list with S_0 and S_1.
+
+# Example 3: VAR(2) with zero intercept and zero innovation covariance
+alpha <- c(0.00, 0.00)
+
+beta <- list(
+  matrix(
+    data = c(
+      0.40, 0.05,
+      0.02, 0.30
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.25, 0.04,
+      0.01, -0.20
+    ),
+    nrow = 2
+  )
+)
+
+psi_l <- matrix(
+  data = 0.0,
+  nrow = 2,
+  ncol = 2
+)
+
+VAR2CTVAR(
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  delta_t = 1.0
+)
+## ---- VAR2SVAR
+# Example 1: VAR(1) to SVAR(1)
+alpha <- c(0.31, 0.23)
+beta <- list(
+  matrix(
+    data = c(
+      0.91, 0.05,
+      0.05, 0.91
+    ),
+    nrow = 2
+  )
+)
+psi <- matrix(
+  data = c(
+    2.54, 0.19,
+    0.19, 2.97
+  ),
+  nrow = 2
+)
+psi_l <- t(x = chol(x = psi))
+VAR2SVAR(
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  delta_t = 1.0
+)
+
+# Example 2: VAR(2) to SVAR(2)
+alpha <- c(0.31, 0.23)
+beta <- list(
+  matrix(
+    data = c(
+      0.50, 0.10,
+      0.05, 0.40
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.20, 0.05,
+      0.03, -0.15
+    ),
+    nrow = 2
+  )
+)
+psi <- matrix(
+  data = c(
+    2.54, 0.19,
+    0.19, 2.97
+  ),
+  nrow = 2
+)
+psi_l <- t(x = chol(x = psi))
+VAR2SVAR(
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  delta_t = 1.0
+)

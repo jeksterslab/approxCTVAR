@@ -1,0 +1,37 @@
+destination: pkgdown
+url: https://jeksterslab.github.io/approxCTVAR/
+
+template:
+  params:
+    mathjax: true
+  bootstrap: 5
+  includes:
+    in_header: |
+      <script id="MathJax-script" async
+              src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  bslib:
+    base_font: {google: "Roboto"}
+    heading_font: {google: "Roboto Slab"}
+    code_font: {google: "JetBrains Mono"}
+
+reference:
+- title: Continuous-Time to Discrete-Time
+  contents:
+  - CTVAR2SVAR
+  - CTVAR2VAR
+- title: Discrete-Time to Continuous-Time
+  contents:
+  - SVAR2CTVAR
+  - VAR2CTVAR
+- title: Structural and Reduced-Form Discrete-Time
+  contents:
+  - SVAR2VAR
+  - VAR2SVAR
+
+articles:
+- title: Examples
+  contents:
+  - transformations
+- title: Session Information
+  contents:
+  - session

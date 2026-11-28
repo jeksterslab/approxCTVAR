@@ -1,0 +1,162 @@
+---
+title: "approxCTVAR"
+author: "Ivan Jacob Agaloos Pesigan"
+output: rmarkdown::html_vignette
+bibliography: "vignettes.bib"
+csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
+nocite: |
+  @RCoreTeam-2025
+  @Chow-Losardo-Park-etal-2023
+---
+
+<!-- README.md is generated from .setup/readme/README.Rmd. Please edit that file -->
+
+```{r}
+#| include = FALSE
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/vignettes-",
+  out.width = "100%"
+)
+```
+
+<!-- badges: start -->
+[![CRAN Status](https://www.r-pkg.org/badges/version/approxCTVAR)](https://cran.r-project.org/package=approxCTVAR)
+[![Make Project](https://github.com/jeksterslab/approxCTVAR/actions/workflows/make.yml/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/make.yml)
+[![R-CMD-check](https://github.com/jeksterslab/approxCTVAR/actions/workflows/check-full.yml/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/check-full.yml)
+[![R Package Test Coverage](https://github.com/jeksterslab/approxCTVAR/actions/workflows/test-coverage.yml/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/test-coverage.yml)
+[![Lint R Package](https://github.com/jeksterslab/approxCTVAR/actions/workflows/lint.yml/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/lint.yml)
+[![Package Website (GitHub Pages)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/pkgdown-gh-pages.yml/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/pkgdown-gh-pages.yml)
+[![Compile LaTeX](https://github.com/jeksterslab/approxCTVAR/actions/workflows/latex.yml/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/latex.yml)
+[![Shell Check](https://github.com/jeksterslab/approxCTVAR/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/shellcheck.yml)
+[![pages-build-deployment](https://github.com/jeksterslab/approxCTVAR/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/jeksterslab/approxCTVAR/actions/workflows/pages/pages-build-deployment)
+[![codecov](https://codecov.io/gh/jeksterslab/approxCTVAR/branch/main/graph/badge.svg?token=KVLUET3DJ6)](https://codecov.io/gh/jeksterslab/approxCTVAR)
+<!-- badges: end -->
+
+## Description
+
+Converts higher-order continuous-time vector autoregressive models to structural
+and reduced-form discrete-time vector autoregressive models, and back, using
+the backward finite-difference approximations in @Chow-Losardo-Park-etal-2023.
+Interval noise is computed exactly with the matrix exponential functions in
+`simStateSpace`.
+
+## Installation
+
+You can install the CRAN release of `approxCTVAR` with:
+
+```r
+install.packages("approxCTVAR")
+```
+
+You can install the development version of `approxCTVAR` from
+[GitHub](https://github.com/jeksterslab/approxCTVAR) with:
+
+```r
+if (!require("pak")) install.packages("pak")
+pak::pkg_install("jeksterslab/approxCTVAR")
+```
+
+## Example
+
+In this example,
+a bivariate first-order continuous-time vector autoregressive model
+is converted to a discrete-time vector autoregressive model
+at a sampling interval of one
+with the `CTVAR2VAR()` function,
+and the result is compared with the exact discretization
+from `simStateSpace::CTVAR2SSM()`.
+
+```{r}
+library(package = "approxCTVAR")
+```
+
+### Set the model parameters.
+
+```{r}
+iota <- c(0.32, 0.23)
+phi <- list(
+  matrix(
+    data = c(
+      -0.10, 0.05,
+      0.05, -0.10
+    ),
+    nrow = 2
+  )
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(x = chol(x = sigma))
+```
+
+### Approximate transformation.
+
+```{r}
+approx <- CTVAR2VAR(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+approx
+```
+
+### Exact transformation.
+
+```{r}
+exact <- simStateSpace::CTVAR2SSM(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+exact
+```
+
+### Compare.
+
+The finite-difference approximation is close to the exact transition matrix
+when the sampling interval is short relative to the dynamics.
+The innovation covariance is exact in both.
+
+```{r}
+approx$beta[[1]] - exact$beta
+tcrossprod(x = approx$psi_l) - tcrossprod(x = exact$psi_l)
+```
+
+## Other Features
+
+The package provides the following functions,
+grouped as in the
+[reference index](https://jeksterslab.github.io/approxCTVAR/reference/index.html).
+
+| Function | Purpose |
+|---|---|
+| `CTVAR2SVAR()` | Continuous-time VAR to structural VAR |
+| `CTVAR2VAR()` | Continuous-time VAR to reduced-form VAR |
+| `SVAR2CTVAR()` | Structural VAR to continuous-time VAR |
+| `VAR2CTVAR()` | Reduced-form VAR to continuous-time VAR |
+| `SVAR2VAR()` | Structural VAR to reduced-form VAR |
+| `VAR2SVAR()` | Reduced-form VAR to structural VAR |
+
+## Documentation
+
+See
+[GitHub Pages](https://jeksterslab.github.io/approxCTVAR/index.html)
+for package documentation,
+including the
+[transformations](https://jeksterslab.github.io/approxCTVAR/articles/transformations.html)
+vignette, which compares exact sampling and the finite-difference approximations.
+
+## Citation
+
+To cite `approxCTVAR` in publications, please use `utils::citation("approxCTVAR")`.
+The transformations follow @Chow-Losardo-Park-etal-2023.
+
+## References

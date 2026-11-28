@@ -1,0 +1,29 @@
+year <- 2026
+pkg <- meta$Package
+title <- "Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models"
+author <- c(
+  person(
+    given = "Ivan Jacob Agaloos",
+    family = "Pesigan",
+    role = c("aut", "cre", "cph"),
+    email = "r.jeksterslab@gmail.com",
+    comment = c(ORCID = "0000-0003-4818-8420")
+  )
+)
+
+bibentry(
+  bibtype = "Manual",
+  author = author,
+  title = title,
+  year = year,
+  note = sprintf("R package version %s", meta$Version),
+  url = paste0("https://github.com/jeksterslab/", pkg),
+  textVersion = paste0(
+    "Pesigan, I. J. A. ",
+    "(", year, "). ",
+    title, ". ",
+    "R package version ", meta$Version, ". ",
+    "https://github.com/jeksterslab/", pkg
+  ),
+  header = paste("To cite", pkg, "in publications, please use:")
+)

@@ -1,0 +1,41 @@
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
+# See also: https://docs.ropensci.org/cffr/
+# ------------------------------------------------
+ 
+cff-version: 1.2.0
+message: 'To cite package "approxCTVAR" in publications use:'
+type: software
+license: MIT
+title: 'approxCTVAR: Approximate Transformations Between Continuous-Time and Discrete-Time
+  Vector Autoregressive Models'
+version: 0.0.1
+abstract: Converts higher-order continuous-time vector autoregressive models to structural
+  and reduced-form discrete-time vector autoregressive models, and back, using the
+  backward finite-difference approximations in Chow et al. (2023) <isbn:978-1-4625-5072-2>.
+  Interval noise is computed exactly with the matrix exponential functions in 'simStateSpace'.
+authors:
+- family-names: Pesigan
+  given-names: Ivan Jacob Agaloos
+  email: r.jeksterslab@gmail.com
+  orcid: https://orcid.org/0000-0003-4818-8420
+preferred-citation:
+  type: manual
+  title: Approximate Transformations Between Continuous-Time and Discrete-Time Vector
+    Autoregressive Models
+  authors:
+  - family-names: Pesigan
+    given-names: Ivan Jacob Agaloos
+    email: r.jeksterslab@gmail.com
+    orcid: https://orcid.org/0000-0003-4818-8420
+  year: '2026'
+  notes: R package version 0.0.1
+  url: https://github.com/jeksterslab/approxCTVAR
+repository-code: https://github.com/jeksterslab/approxCTVAR
+url: https://jeksterslab.github.io/approxCTVAR/
+contact:
+- family-names: Pesigan
+  given-names: Ivan Jacob Agaloos
+  email: r.jeksterslab@gmail.com
+  orcid: https://orcid.org/0000-0003-4818-8420
+
