@@ -1,7 +1,7 @@
 ---
 title: "approxCTVAR: Session"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-11-28 21:26:14 UTC"
+date: "2026-11-29 05:04:29 UTC"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{approxCTVAR: Session}
@@ -48,7 +48,7 @@ utils::sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #> [1] compiler_4.6.2  cli_3.6.6.9000  tools_4.6.2     otel_0.3.0     
-#> [5] rProject_0.0.81 knitr_1.52      xfun_0.62       rlang_1.3.0    
+#> [5] rProject_0.0.82 knitr_1.52      xfun_0.62       rlang_1.3.0    
 #> [9] evaluate_1.0.5
 ```
 
@@ -59,7 +59,7 @@ utils::sessionInfo()
 utils::installed.packages()[, c("Package", "Version")]
 #>                   Package             Version     
 #> approxCTVAR       "approxCTVAR"       "0.0.1"     
-#> rProject          "rProject"          "0.0.81"    
+#> rProject          "rProject"          "0.0.82"    
 #> abind             "abind"             "1.4-8"     
 #> Amelia            "Amelia"            "1.8.3"     
 #> arm               "arm"               "1.15-4"    
@@ -488,7 +488,7 @@ utils::installed.packages()[, c("Package", "Version")]
 #> Socket(s):                               1
 #> Stepping:                                0
 #> Frequency boost:                         enabled
-#> CPU(s) scaling MHz:                      89%
+#> CPU(s) scaling MHz:                      85%
 #> CPU max MHz:                             5060.9761
 #> CPU min MHz:                             1219.5129
 #> BogoMIPS:                                4990.62
@@ -526,7 +526,7 @@ utils::installed.packages()[, c("Package", "Version")]
 
 ```
 #>                total        used        free      shared  buff/cache   available
-#> Mem:            44Gi       5.6Gi        23Gi        21Mi        15Gi        38Gi
+#> Mem:            44Gi       5.2Gi        24Gi        21Mi        14Gi        39Gi
 #> Swap:           22Gi          0B        22Gi
-#> Total:          66Gi       5.6Gi        46Gi
+#> Total:          66Gi       5.2Gi        47Gi
 ```
