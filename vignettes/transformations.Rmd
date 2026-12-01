@@ -1,7 +1,7 @@
 ---
 title: "Transformations between Discrete-Time and Continuous-Time Models"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-11-30"
+date: "2026-12-01"
 bibliography: "vignettes.bib"
 output:
   rmarkdown::html_vignette:
