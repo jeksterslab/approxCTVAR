@@ -498,6 +498,6 @@
 ## Memory
 
     #>                total        used        free      shared  buff/cache   available
-    #> Mem:            44Gi       6.4Gi        16Gi        12Mi        22Gi        38Gi
-    #> Swap:           22Gi       784Ki        22Gi
-    #> Total:          66Gi       6.4Gi        39Gi
+    #> Mem:            44Gi        27Gi       1.0Gi        13Mi        16Gi        16Gi
+    #> Swap:           22Gi       740Ki        22Gi
+    #> Total:          66Gi        27Gi        23Gi
