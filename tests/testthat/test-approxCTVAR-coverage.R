@@ -82,7 +82,9 @@ lapply(
         zero <- matrix(data = 0, nrow = 1)
         testthat::expect_error(
           object = .VAR2SVAR(
-            alpha = 0, beta = list(zero), psi_l = zero,
+            alpha = 0,
+            beta = list(zero),
+            psi_l = zero,
             delta_t = 1
           ),
           regexp = "Solving for the inverse of the final VAR lag failed"
@@ -120,7 +122,8 @@ lapply(
             psi_l = psi_l
           ),
           expected = approxCTVAR::VAR2CTVAR(
-            alpha = alpha, beta = beta,
+            alpha = alpha,
+            beta = beta,
             psi_l = psi_l
           )
         )

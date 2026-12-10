@@ -64,14 +64,16 @@ lapply(
           list(args = list(beta_0_star = 1), regexp = "must be a matrix"),
           list(
             args = list(beta_0_star = matrix(
-              data = "bad", nrow = 2,
+              data = "bad",
+              nrow = 2,
               ncol = 2
             )),
             regexp = "must be numeric"
           ),
           list(
             args = list(beta_0_star = matrix(
-              data = NA_real_, nrow = 2,
+              data = NA_real_,
+              nrow = 2,
               ncol = 2
             )),
             regexp = "only finite"
@@ -84,14 +86,16 @@ lapply(
           list(args = list(beta_star = list(1)), regexp = "list of matrices"),
           list(
             args = list(beta_star = list(matrix(
-              data = "bad", nrow = 2,
+              data = "bad",
+              nrow = 2,
               ncol = 2
             ))),
             regexp = "numeric matrices"
           ),
           list(
             args = list(beta_star = list(matrix(
-              data = NA_real_, nrow = 2,
+              data = NA_real_,
+              nrow = 2,
               ncol = 2
             ))),
             regexp = "only finite"
@@ -99,14 +103,16 @@ lapply(
           list(args = list(psi_star_l = 1), regexp = "must be a matrix"),
           list(
             args = list(psi_star_l = matrix(
-              data = "bad", nrow = 2,
+              data = "bad",
+              nrow = 2,
               ncol = 2
             )),
             regexp = "must be numeric"
           ),
           list(
             args = list(psi_star_l = matrix(
-              data = NA_real_, nrow = 2,
+              data = NA_real_,
+              nrow = 2,
               ncol = 2
             )),
             regexp = "only finite"
@@ -114,7 +120,8 @@ lapply(
           list(
             args = list(beta_0_star = matrix(
               data = numeric(length = 0),
-              nrow = 0, ncol = 0
+              nrow = 0,
+              ncol = 0
             )),
             regexp = "positive dimensions"
           ),

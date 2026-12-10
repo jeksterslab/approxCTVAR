@@ -110,14 +110,16 @@ lapply(
           list(args = list(phi = list(1)), regexp = "list of matrices"),
           list(
             args = list(phi = list(matrix(
-              data = "bad", nrow = 2,
+              data = "bad",
+              nrow = 2,
               ncol = 2
             ))),
             regexp = "numeric matrices"
           ),
           list(
             args = list(phi = list(matrix(
-              data = NA_real_, nrow = 2,
+              data = NA_real_,
+              nrow = 2,
               ncol = 2
             ))),
             regexp = "only finite"
@@ -129,7 +131,8 @@ lapply(
           ),
           list(
             args = list(sigma_l = matrix(
-              data = NA_real_, nrow = 2,
+              data = NA_real_,
+              nrow = 2,
               ncol = 2
             )),
             regexp = "only finite"
@@ -141,7 +144,8 @@ lapply(
           list(
             args = list(phi = list(matrix(
               data = numeric(length = 0),
-              nrow = 0, ncol = 0
+              nrow = 0,
+              ncol = 0
             ))),
             regexp = "positive dimensions"
           ),
@@ -171,8 +175,10 @@ lapply(
           ),
           list(
             args = list(
-              iota = 0, phi = list(matrix(data = 1)),
-              sigma_l = matrix(data = 1), delta_t = 1
+              iota = 0,
+              phi = list(matrix(data = 1)),
+              sigma_l = matrix(data = 1),
+              delta_t = 1
             ),
             regexp = "inverse"
           )

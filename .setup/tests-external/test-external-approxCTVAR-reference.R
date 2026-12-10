@@ -85,8 +85,11 @@ lapply(
     } else {
       reference <- utils::read.csv(file = reference_file)
       message(
-        text, ": ",
-        sum(current$hash == reference$hash), " of ", nrow(x = reference),
+        text,
+        ": ",
+        sum(current$hash == reference$hash),
+        " of ",
+        nrow(x = reference),
         " calls identical to the bit"
       )
       testthat::test_that(
