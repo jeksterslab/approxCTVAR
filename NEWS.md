@@ -1,3 +1,22 @@
+# approxCTVAR 0.1.0
+
+## New features
+
+- `FitCTVAR()` converts the transition matrix and the innovation covariance
+  matrix of a fitted first-order model (any fit with `coef()` and `vcov()`
+  methods, for example 'dynr' and 'OpenMx' fits, or a list with `coef` and
+  `vcov`) to continuous-time parameters, by the exact route
+  (`simStateSpace::SSM2LinSDE()`) and the approximate route of Chow et al.
+  (2023) (`VAR2CTVAR()`): drift, diffusion, the transition and innovation
+  covariance matrices at other intervals, and the stationary covariance
+  matrix.
+- Standard errors and confidence intervals by the delta method (numerical
+  Jacobian, 'numDeriv'), the Monte Carlo method, or bootstrap estimates,
+  with counts of the draws that fail by stage (innovation covariance,
+  real logarithm, singular transition matrix, diffusion, stability).
+- Methods for class `fitctvar`: `print()`, `summary()` (a tidy data frame),
+  `coef()`, `vcov()`, and `confint()`.
+
 # approxCTVAR 0.0.1
 
 ## Initial release
