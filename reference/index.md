@@ -20,3 +20,20 @@
   : Convert SVAR Parameters to VAR Parameters
 - [`VAR2SVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2SVAR.md)
   : Convert VAR Parameters to SVAR Parameters
+
+## Fitted Models and Uncertainty
+
+- [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md)
+  : Continuous-Time Parameters and Their Uncertainty from a Fitted
+  VAR(1)
+- [`print(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/print.fitctvar.md)
+  : Print Method for an Object of Class \`fitctvar\`
+- [`summary(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/summary.fitctvar.md)
+  : Summary Method for an Object of Class \`fitctvar\`
+- [`coef(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/coef.fitctvar.md)
+  : Estimates Method for an Object of Class \`fitctvar\`
+- [`vcov(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/vcov.fitctvar.md)
+  : Sampling Covariance Matrix Method for an Object of Class
+  \`fitctvar\`
+- [`confint(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/confint.fitctvar.md)
+  : Confidence Intervals Method for an Object of Class \`fitctvar\`

@@ -11,10 +11,16 @@
 <url><loc>https://jeksterslab.github.io/approxCTVAR//news/index.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/CTVAR2SVAR.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/CTVAR2VAR.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//reference/FitCTVAR.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/SVAR2CTVAR.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/SVAR2VAR.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/VAR2CTVAR.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/VAR2SVAR.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//reference/coef.fitctvar.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//reference/confint.fitctvar.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/index.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//reference/print.fitctvar.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//reference/summary.fitctvar.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//reference/vcov.fitctvar.html</loc></url>
 </urlset>
 

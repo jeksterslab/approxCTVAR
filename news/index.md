@@ -1,5 +1,33 @@
 # Changelog
 
+## approxCTVAR 0.1.0
+
+### New features
+
+- [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md)
+  converts the transition matrix and the innovation covariance matrix of
+  a fitted first-order model (any fit with
+  [`coef()`](https://rdrr.io/r/stats/coef.html) and
+  [`vcov()`](https://rdrr.io/r/stats/vcov.html) methods, for example
+  ‘dynr’ and ‘OpenMx’ fits, or a list with `coef` and `vcov`) to
+  continuous-time parameters, by the exact route
+  ([`simStateSpace::SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace//reference/SSM2LinSDE.html))
+  and the approximate route of Chow et al. (2023)
+  ([`VAR2CTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2CTVAR.md)):
+  drift, diffusion, the transition and innovation covariance matrices at
+  other intervals, and the stationary covariance matrix.
+- Standard errors and confidence intervals by the delta method
+  (numerical Jacobian, ‘numDeriv’), the Monte Carlo method, or bootstrap
+  estimates, with counts of the draws that fail by stage (innovation
+  covariance, real logarithm, singular transition matrix, diffusion,
+  stability).
+- Methods for class `fitctvar`:
+  [`print()`](https://rdrr.io/r/base/print.html),
+  [`summary()`](https://rdrr.io/r/base/summary.html) (a tidy data
+  frame), [`coef()`](https://rdrr.io/r/stats/coef.html),
+  [`vcov()`](https://rdrr.io/r/stats/vcov.html), and
+  [`confint()`](https://rdrr.io/r/stats/confint.html).
+
 ## approxCTVAR 0.0.1
 
 ### Initial release

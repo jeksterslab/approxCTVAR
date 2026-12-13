@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">approxCTVAR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,6 +34,17 @@
       <small>Source: <a href="https://github.com/jeksterslab/approxCTVAR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.0" id="approxctvar-010">approxCTVAR 0.1.0<a class="anchor" aria-label="anchor" href="#approxctvar-010"></a></h2>
+<div class="section level3">
+<h3 id="new-features-0-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/FitCTVAR.html">FitCTVAR()</a></code> converts the transition matrix and the innovation covariance matrix of a fitted first-order model (any fit with <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> and <code><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov()</a></code> methods, for example ‘dynr’ and ‘OpenMx’ fits, or a list with <code>coef</code> and <code>vcov</code>) to continuous-time parameters, by the exact route (<code><a href="https://jeksterslab.github.io/simStateSpace//reference/SSM2LinSDE.html" class="external-link">simStateSpace::SSM2LinSDE()</a></code>) and the approximate route of Chow et al.
+(2023) (<code><a href="../reference/VAR2CTVAR.html">VAR2CTVAR()</a></code>): drift, diffusion, the transition and innovation covariance matrices at other intervals, and the stationary covariance matrix.</li>
+<li>Standard errors and confidence intervals by the delta method (numerical Jacobian, ‘numDeriv’), the Monte Carlo method, or bootstrap estimates, with counts of the draws that fail by stage (innovation covariance, real logarithm, singular transition matrix, diffusion, stability).</li>
+<li>Methods for class <code>fitctvar</code>: <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> (a tidy data frame), <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code>, <code><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov()</a></code>, and <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code>.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.1" id="approxctvar-001">approxCTVAR 0.0.1<a class="anchor" aria-label="anchor" href="#approxctvar-001"></a></h2>
 <div class="section level3">

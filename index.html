@@ -13,8 +13,8 @@
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models">
-<meta name="description" content="Converts higher-order continuous-time vector autoregressive models to structural and reduced-form discrete-time vector autoregressive models, and back, using the backward finite-difference approximations in Chow et al. (2023) &lt;isbn:978-1-4625-5072-2&gt;. Interval noise is computed exactly with the matrix exponential functions in simStateSpace.">
-<meta property="og:description" content="Converts higher-order continuous-time vector autoregressive models to structural and reduced-form discrete-time vector autoregressive models, and back, using the backward finite-difference approximations in Chow et al. (2023) &lt;isbn:978-1-4625-5072-2&gt;. Interval noise is computed exactly with the matrix exponential functions in simStateSpace.">
+<meta name="description" content="Converts higher-order continuous-time vector autoregressive models to structural and reduced-form discrete-time vector autoregressive models, and back, using the backward finite-difference approximations in Chow et al. (2023) &lt;isbn:978-1-4625-5072-2&gt;. Interval noise is computed exactly with the matrix exponential functions in simStateSpace. Converts the estimates of a fitted first-order model to continuous-time parameters, by the exact and the approximate route, with delta-method, Monte Carlo, or bootstrap standard errors and confidence intervals.">
+<meta property="og:description" content="Converts higher-order continuous-time vector autoregressive models to structural and reduced-form discrete-time vector autoregressive models, and back, using the backward finite-difference approximations in Chow et al. (2023) &lt;isbn:978-1-4625-5072-2&gt;. Interval noise is computed exactly with the matrix exponential functions in simStateSpace. Converts the estimates of a fitted first-order model to continuous-time parameters, by the exact and the approximate route, with delta-method, Monte Carlo, or bootstrap standard errors and confidence intervals.">
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="index.html">approxCTVAR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -180,6 +180,10 @@
 </h2>
 <p>The package provides the following functions, grouped as in the <a href="https://jeksterslab.github.io/approxCTVAR/reference/index.html">reference index</a>.</p>
 <table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <thead><tr>
 <th>Function</th>
 <th>Purpose</th>
@@ -208,6 +212,10 @@
 <tr>
 <td><code><a href="reference/VAR2SVAR.html">VAR2SVAR()</a></code></td>
 <td>Reduced-form VAR to structural VAR</td>
+</tr>
+<tr>
+<td><code><a href="reference/FitCTVAR.html">FitCTVAR()</a></code></td>
+<td>Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals</td>
 </tr>
 </tbody>
 </table>

@@ -159,6 +159,7 @@ index](https://jeksterslab.github.io/approxCTVAR/reference/index.html).
 | [`VAR2CTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2CTVAR.md) | Reduced-form VAR to continuous-time VAR |
 | [`SVAR2VAR()`](https://jeksterslab.github.io/approxCTVAR/reference/SVAR2VAR.md) | Structural VAR to reduced-form VAR |
 | [`VAR2SVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2SVAR.md) | Reduced-form VAR to structural VAR |
+| [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md) | Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals |
 
 ## Documentation
 

@@ -12,12 +12,12 @@ Source:
 
 Pesigan, I. J. A. (2026). Approximate Transformations Between
 Continuous-Time and Discrete-Time Vector Autoregressive Models. R
-package version 0.0.1. https://github.com/jeksterslab/approxCTVAR
+package version 0.1.0. https://github.com/jeksterslab/approxCTVAR
 
 @Manual{,\
   author = {Ivan Jacob Agaloos Pesigan},\
   title = {Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models},\
   year = {2026},\
-  note = {R package version 0.0.1},\
+  note = {R package version 0.1.0},\
   url = {https://github.com/jeksterslab/approxCTVAR},\
 }
