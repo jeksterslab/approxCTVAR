@@ -144,6 +144,7 @@ grouped as in the
 | `VAR2CTVAR()` | Reduced-form VAR to continuous-time VAR |
 | `SVAR2VAR()` | Structural VAR to reduced-form VAR |
 | `VAR2SVAR()` | Reduced-form VAR to structural VAR |
+| `FitCTVAR()` | Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals |
 
 ## Documentation
 

@@ -9,11 +9,14 @@ type: software
 license: MIT
 title: 'approxCTVAR: Approximate Transformations Between Continuous-Time and Discrete-Time
   Vector Autoregressive Models'
-version: 0.0.1
+version: 0.1.0
 abstract: Converts higher-order continuous-time vector autoregressive models to structural
   and reduced-form discrete-time vector autoregressive models, and back, using the
   backward finite-difference approximations in Chow et al. (2023) <isbn:978-1-4625-5072-2>.
   Interval noise is computed exactly with the matrix exponential functions in 'simStateSpace'.
+  Converts the estimates of a fitted first-order model to continuous-time parameters,
+  by the exact and the approximate route, with delta-method, Monte Carlo, or bootstrap
+  standard errors and confidence intervals.
 authors:
 - family-names: Pesigan
   given-names: Ivan Jacob Agaloos
@@ -29,7 +32,7 @@ preferred-citation:
     email: r.jeksterslab@gmail.com
     orcid: https://orcid.org/0000-0003-4818-8420
   year: '2026'
-  notes: R package version 0.0.1
+  notes: R package version 0.1.0
   url: https://github.com/jeksterslab/approxCTVAR
 repository-code: https://github.com/jeksterslab/approxCTVAR
 url: https://jeksterslab.github.io/approxCTVAR/

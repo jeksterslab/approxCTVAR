@@ -27,6 +27,14 @@ reference:
   contents:
   - SVAR2VAR
   - VAR2SVAR
+- title: Fitted Models and Uncertainty
+  contents:
+  - FitCTVAR
+  - print.fitctvar
+  - summary.fitctvar
+  - coef.fitctvar
+  - vcov.fitctvar
+  - confint.fitctvar
 
 articles:
 - title: Examples

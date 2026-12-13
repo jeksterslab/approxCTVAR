@@ -467,3 +467,54 @@ var_reference_fixtures <- list(
     )
   )
 )
+
+#' Fixture for FitCTVAR
+#'
+#' A daily VAR(1) with two variables:
+#' the parameter names of the transition matrix and the innovation
+#' covariance matrix, the estimates, and their sampling covariance matrix.
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @param v Positive numeric scalar.
+#'   Sampling variance of every estimate.
+#'
+#' @return A list with the elements `beta`, `psi`, and `fit`
+#'   (a list with `coef` and `vcov`).
+#'
+#' @examples
+#' # After testthat loads this helper file:
+#' .FitCTVARFixture()
+#'
+#' @noRd
+.FitCTVARFixture <- function(v = 0.001) {
+  vars <- c("x", "y")
+  est <- c(
+    beta_1_1 = 0.6,
+    beta_2_1 = 0.2,
+    beta_1_2 = 0.1,
+    beta_2_2 = 0.5,
+    psi_1_1 = 0.3,
+    psi_2_1 = 0.05,
+    psi_2_2 = 0.4,
+    mu_1 = 0
+  )
+  vcov <- diag(x = v, nrow = length(x = est))
+  dimnames(x = vcov) <- list(names(x = est), names(x = est))
+  list(
+    beta = matrix(
+      data = c("beta_1_1", "beta_2_1", "beta_1_2", "beta_2_2"),
+      nrow = 2,
+      dimnames = list(vars, vars)
+    ),
+    psi = matrix(
+      data = c("psi_1_1", "psi_2_1", NA, "psi_2_2"),
+      nrow = 2,
+      dimnames = list(vars, vars)
+    ),
+    fit = list(
+      coef = est,
+      vcov = vcov
+    )
+  )
+}

@@ -155,7 +155,7 @@ approx$beta[[1]] - exact$beta
 #> [2,] -0.003852857  0.005004384
 tcrossprod(x = approx$psi_l) - tcrossprod(x = exact$psi_l)
 #>              [,1]          [,2]
-#> [1,] 0.000000e+00  2.775558e-17
+#> [1,] 8.881784e-16  2.775558e-17
 #> [2,] 2.775558e-17 -8.881784e-16
 ```
 
@@ -165,14 +165,15 @@ The package provides the following functions, grouped as in the
 [reference
 index](https://jeksterslab.github.io/approxCTVAR/reference/index.html).
 
-| Function       | Purpose                                 |
-|----------------|-----------------------------------------|
-| `CTVAR2SVAR()` | Continuous-time VAR to structural VAR   |
-| `CTVAR2VAR()`  | Continuous-time VAR to reduced-form VAR |
-| `SVAR2CTVAR()` | Structural VAR to continuous-time VAR   |
-| `VAR2CTVAR()`  | Reduced-form VAR to continuous-time VAR |
-| `SVAR2VAR()`   | Structural VAR to reduced-form VAR      |
-| `VAR2SVAR()`   | Reduced-form VAR to structural VAR      |
+| Function | Purpose |
+|----|----|
+| `CTVAR2SVAR()` | Continuous-time VAR to structural VAR |
+| `CTVAR2VAR()` | Continuous-time VAR to reduced-form VAR |
+| `SVAR2CTVAR()` | Structural VAR to continuous-time VAR |
+| `VAR2CTVAR()` | Reduced-form VAR to continuous-time VAR |
+| `SVAR2VAR()` | Structural VAR to reduced-form VAR |
+| `VAR2SVAR()` | Reduced-form VAR to structural VAR |
+| `FitCTVAR()` | Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals |
 
 ## Documentation
 
