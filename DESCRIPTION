@@ -30,7 +30,7 @@ Suggests: knitr, OpenMx, rmarkdown, testthat
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2.9000
 NeedsCompilation: no
-Packaged: 2026-12-13 04:28:06 UTC; root
+Packaged: 2026-12-14 03:53:17 UTC; root
 Author: Ivan Jacob Agaloos Pesigan [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0003-4818-8420>)
 Maintainer: Ivan Jacob Agaloos Pesigan <r.jeksterslab@gmail.com>
