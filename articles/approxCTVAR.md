@@ -142,7 +142,7 @@ innovation covariance is exact in both.
 `#> [2,] -0.003852857  0.005004384`\
 [`tcrossprod`](https://rdrr.io/r/base/crossprod.html)`(``x ``=`` ``approx``$``psi_l``)`` ``-`` `[`tcrossprod`](https://rdrr.io/r/base/crossprod.html)`(``x ``=`` ``exact``$``psi_l``)`\
 `#>              [,1]          [,2]`\
-`#> [1,] 0.000000e+00  2.775558e-17`\
+`#> [1,] 8.881784e-16  2.775558e-17`\
 `#> [2,] 2.775558e-17 -8.881784e-16`
 
 ## Other Features
