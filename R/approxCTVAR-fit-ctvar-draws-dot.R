@@ -43,7 +43,7 @@
 .FitCTVARDraws <- function(thetas,
                            Map,
                            key) {
-  routes <- c("exact", "approximate")
+  routes <- unique(x = key$route)
   stages <- c(
     "psi",
     "real_log",

@@ -4,6 +4,8 @@
 #' at the interval \eqn{\Delta t} to the drift and the diffusion,
 #' then computes \eqn{\boldsymbol{\beta}(h)},
 #' \eqn{\boldsymbol{\Psi}(h)}, and the stationary covariance matrix,
+#' and, with an intercept, \eqn{\boldsymbol{\iota}},
+#' \eqn{\boldsymbol{\alpha}(h)}, and the mean,
 #' by the exact route ([simStateSpace::SSM2LinSDE()],
 #' [simStateSpace::LinSDE2SSM()]) or the approximate route
 #' ([VAR2CTVAR()], [CTVAR2VAR()]).
@@ -11,9 +13,15 @@
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @param route Character string. `"exact"` or `"approximate"`.
-#' @param beta Numeric \eqn{q \times q} transition matrix.
+#' @param alpha Numeric vector of length \eqn{q}. Intercept,
+#'   or `NULL` for a model without intercept quantities.
+#' @param beta List of numeric \eqn{q \times q} matrices,
+#'   one per lag (one for the exact route).
 #' @param psi_l Numeric \eqn{q \times q} lower triangular factor
 #'   of the innovation covariance matrix.
+#' @param structural Logical.
+#'   If `TRUE`, the approximate route also returns
+#'   the structural form at each interval.
 #' @inheritParams FitCTVAR
 #'
 #' @return A list with the elements
@@ -25,7 +33,8 @@
 #' @examples
 #' approxCTVAR:::.FitCTVARRoute(
 #'   route = "exact",
-#'   beta = matrix(data = 0.5),
+#'   alpha = NULL,
+#'   beta = list(matrix(data = 0.5)),
 #'   psi_l = matrix(data = 1),
 #'   delta_t = 1,
 #'   intervals = 1
@@ -35,12 +44,17 @@
 #' @keywords approxCTVAR uncertainty internal
 #' @noRd
 .FitCTVARRoute <- function(route,
+                           alpha,
                            beta,
                            psi_l,
+                           structural = FALSE,
                            delta_t,
                            intervals) {
-  q <- nrow(x = beta)
-  alpha <- rep(x = 0, times = q)
+  q <- nrow(x = psi_l)
+  intercept <- !is.null(x = alpha)
+  if (!intercept) {
+    alpha <- rep(x = 0, times = q)
+  }
   lower <- lower.tri(
     x = matrix(data = 0, nrow = q, ncol = q),
     diag = TRUE
@@ -50,26 +64,26 @@
       if (route == "exact") {
         out <- simStateSpace::SSM2LinSDE(
           alpha = alpha,
+          beta = beta[[1]],
+          psi_l = psi_l,
+          delta_t = delta_t
+        )
+        list(
+          iota = c(out$iota),
+          phi = list(out$phi),
+          sigma_l = out$sigma_l
+        )
+      } else {
+        out <- VAR2CTVAR(
+          alpha = alpha,
           beta = beta,
           psi_l = psi_l,
           delta_t = delta_t
         )
         list(
-          drift = out$phi,
-          sigma_l = out$sigma_l,
-          phi = out$phi
-        )
-      } else {
-        out <- VAR2CTVAR(
-          alpha = alpha,
-          beta = list(beta),
-          psi_l = psi_l,
-          delta_t = delta_t
-        )
-        list(
-          drift = out$phi[[1]],
-          sigma_l = out$sigma_l,
-          phi = out$phi
+          iota = c(out$iota),
+          phi = out$phi,
+          sigma_l = out$sigma_l
         )
       }
     },
@@ -88,38 +102,87 @@
     )
   } else {
     diffusion <- tcrossprod(x = ct$sigma_l)
-    eigen_drift <- eigen(x = ct$drift, only.values = TRUE)$values
+    drift <- .DerivativeCompanion(phi = ct$phi)
+    eigen_drift <- eigen(x = drift, only.values = TRUE)$values
     eigen_diffusion <- eigen(
       x = diffusion,
       symmetric = TRUE,
       only.values = TRUE
     )$values
     stable <- max(Re(z = eigen_drift)) < 0
+    grid <- NULL
+    if (stable) {
+      n <- nrow(x = drift)
+      noise <- (n - q) + seq_len(length.out = q)
+      level <- seq_len(length.out = q)
+      input <- matrix(data = 0, nrow = n, ncol = n)
+      input[noise, noise] <- diffusion
+      stationary <- .LyapunovCT(
+        drift = drift,
+        diffusion = input
+      )[level, level, drop = FALSE]
+      center <- -solve(a = ct$phi[[1]], b = ct$iota)
+      if (n == q && !structural) {
+        # all intervals from one eigendecomposition
+        grid <- .FitCTVARGrid(
+          route = route,
+          phi = drift,
+          stationary = stationary,
+          center = if (intercept) {
+            center
+          },
+          intervals = intervals
+        )
+      }
+    }
     transitions <- tryCatch(
-      expr = lapply(
-        X = intervals,
-        FUN = function(h) {
-          if (route == "exact") {
-            out <- simStateSpace::LinSDE2SSM(
-              iota = alpha,
-              phi = ct$phi,
-              sigma_l = ct$sigma_l,
-              delta_t = h
+      expr = if (!is.null(x = grid)) {
+        list(grid)
+      } else {
+        lapply(
+          X = intervals,
+          FUN = function(h) {
+            form <- NULL
+            if (route == "exact") {
+              out <- simStateSpace::LinSDE2SSM(
+                iota = ct$iota,
+                phi = ct$phi[[1]],
+                sigma_l = ct$sigma_l,
+                delta_t = h
+              )
+            } else {
+              svar <- .CTVAR2SVAR(
+                iota = ct$iota,
+                phi = ct$phi,
+                sigma_l = ct$sigma_l,
+                delta_t = h
+              )
+              out <- .SVAR2VAR(
+                alpha_star = svar$alpha_star,
+                beta_0_star = svar$beta_0_star,
+                beta_star = svar$beta_star,
+                psi_star_l = svar$psi_star_l
+              )
+              if (structural) {
+                form <- c(
+                  c(svar$beta_0_star),
+                  unlist(x = svar$beta_star),
+                  tcrossprod(x = svar$psi_star_l)[lower]
+                )
+              }
+            }
+            psi_h <- tcrossprod(x = out$psi_l)
+            c(
+              unlist(x = out$beta),
+              psi_h[lower],
+              if (intercept) {
+                c(out$alpha)
+              },
+              form
             )
-            b_h <- out$beta
-          } else {
-            out <- .CTVAR2VAR(
-              iota = alpha,
-              phi = ct$phi,
-              sigma_l = ct$sigma_l,
-              delta_t = h
-            )
-            b_h <- out$beta[[1]]
           }
-          psi_h <- tcrossprod(x = out$psi_l)
-          c(c(b_h), psi_h[lower])
-        }
-      ),
+        )
+      },
       error = function(e) {
         conditionMessage(c = e)
       }
@@ -135,23 +198,27 @@
       )
     } else {
       if (stable) {
-        stationary <- .LyapunovCT(
-          drift = ct$drift,
-          diffusion = diffusion
-        )[lower]
+        stationary <- stationary[lower]
         stage <- NA_character_
         message <- NA_character_
       } else {
         stationary <- rep(x = NA_real_, times = sum(lower))
+        center <- rep(x = NA_real_, times = q)
         stage <- "stability"
         message <- "The drift matrix is not stable."
       }
       list(
         values = c(
-          c(ct$drift),
+          unlist(x = ct$phi),
           diffusion[lower],
+          if (intercept) {
+            ct$iota
+          },
           unlist(x = transitions),
-          stationary
+          stationary,
+          if (intercept) {
+            center
+          }
         ),
         stage = stage,
         message = message,

@@ -144,7 +144,7 @@ grouped as in the
 | `VAR2CTVAR()` | Reduced-form VAR to continuous-time VAR |
 | `SVAR2VAR()` | Structural VAR to reduced-form VAR |
 | `VAR2SVAR()` | Reduced-form VAR to structural VAR |
-| `FitCTVAR()` | Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals |
+| `FitCTVAR()` | Continuous-time parameters, intercepts, and means of a fitted VAR(1), with standard errors and confidence intervals |
 
 ## Documentation
 
@@ -153,7 +153,10 @@ See
 for package documentation,
 including the
 [transformations](https://jeksterslab.github.io/approxCTVAR/articles/transformations.html)
-vignette, which compares exact sampling and the finite-difference approximations.
+vignette, which compares exact sampling and the finite-difference approximations,
+and the
+[fitted-model](https://jeksterslab.github.io/approxCTVAR/articles/fit-ctvar.html)
+vignette, which converts the estimates of a fitted model with their uncertainty.
 
 ## Citation
 

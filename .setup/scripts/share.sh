@@ -4,9 +4,10 @@
 # share repository (.setup/repo/share-github.md) and its Overleaf project.
 # Run it on the host, in the project, where SSH keys work:
 #   bash .setup/scripts/share.sh <image> <stem> [share|noword|pull|done]
-# share (default): make share FILE=<stem> (LatexClean, the Word copy and its
-#   PDF in <stem>/word/, commit), then push; then click "Pull GitHub changes
-#   into Overleaf" in the share project. noword: the same, without word/.
+# share (default): make share FILE=<stem> (LatexClean, the PDFs in
+#   <stem>/pdf/, the Word copy in <stem>/word/, commit), then push; then
+#   click "Pull GitHub changes into Overleaf" in the share project.
+#   noword: the same, without word/ (the PDFs are always shared).
 # pull: after "Push Overleaf changes to GitHub", make sharepull FILE=<stem>
 #   (the edits in .setup/latex/clean/<stem>-incoming/).
 # done: after the edits are ported, make sharepull FILE=<stem> DONE=TRUE.
@@ -25,6 +26,11 @@ action="${3:-share}"
 if [[ ! -f "${image}" ]]; then
   echo "share.sh: no image ${image}" >&2
   exit 2
+fi
+# a review is confidential: it has no repository
+if grep -q '^type <- "review"' .setup/scripts/project.R 2> /dev/null; then
+  echo "share.sh: a review is local only" >&2
+  exit 1
 fi
 if [[ ! -f .setup/repo/share-github.md ]]; then
   echo "share.sh: no .setup/repo/share-github.md (owner/repo)" >&2

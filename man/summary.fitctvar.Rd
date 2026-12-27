@@ -4,13 +4,22 @@
 \alias{summary.fitctvar}
 \title{Summary Method for an Object of Class `fitctvar`}
 \usage{
-\method{summary}{fitctvar}(object, alpha = 0.05, ...)
+\method{summary}{fitctvar}(
+  object,
+  alpha = 0.05,
+  route = c("both", "exact", "approximate", "difference"),
+  ...
+)
 }
 \arguments{
 \item{object}{Object of class `fitctvar`.}
 
 \item{alpha}{Numeric vector.
 Significance level \eqn{\alpha} of each confidence interval.}
+
+\item{route}{Character string.
+`"both"` (default), `"exact"`, `"approximate"`,
+or `"difference"` (approximate minus exact).}
 
 \item{...}{additional arguments.}
 }
@@ -25,31 +34,43 @@ Returns a data frame with one row per transformed quantity:
 \description{
 Summary Method for an Object of Class `fitctvar`
 }
+\details{
+With `route = "difference"` each row is the difference
+between the approximate and the exact value of a quantity,
+the discretization error of the finite-difference approximation
+(Chow et al., 2023) at the estimates.
+The two values come from the same estimates,
+so the standard error uses their covariance (delta method)
+or the difference in each draw (Monte Carlo and bootstrap methods),
+and it is not found from the two separate standard errors.
+The difference is zero for
+\eqn{\boldsymbol{\beta}(h)}, \eqn{\boldsymbol{\Psi}(h)}, and
+\eqn{\boldsymbol{\alpha}(h)} at \eqn{h = \Delta t},
+where both routes return the estimates
+(differences at the level of rounding error are set to zero).
+It is available for first-order models.
+}
 \examples{
-vars <- c("x", "y")
-beta <- matrix(
-  data = c("beta_1_1", "beta_2_1", "beta_1_2", "beta_2_2"),
-  nrow = 2,
-  dimnames = list(vars, vars)
-)
-psi <- matrix(
-  data = c("psi_1_1", "psi_2_1", NA, "psi_2_2"),
-  nrow = 2,
-  dimnames = list(vars, vars)
-)
-est <- c(
-  beta_1_1 = 0.6, beta_2_1 = 0.2, beta_1_2 = 0.1, beta_2_2 = 0.5,
-  psi_1_1 = 0.3, psi_2_1 = 0.05, psi_2_2 = 0.4
-)
-vcov_est <- diag(x = 0.001, nrow = 7)
+est <- c(beta = 0.6, psi = 0.3)
+vcov_est <- diag(x = 0.001, nrow = 2)
 dimnames(vcov_est) <- list(names(est), names(est))
 out <- FitCTVAR(
   object = list(coef = est, vcov = vcov_est),
-  beta = beta,
-  psi = psi
+  beta = matrix(data = "beta"),
+  psi = matrix(data = "psi"),
+  intervals = c(0.5, 1, 2)
 )
-print(out)
+summary(out)
+# approximate minus exact
+summary(out, route = "difference")
 
+}
+\references{
+Chow, S.-M., Losardo, D., Park, J. J., & Molenaar, P. C. M. (2023).
+  Continuous-time dynamic models: Connections to structural equation models
+  and other discrete-time models.
+  In R. H. Hoyle (Ed.),
+  _Handbook of structural equation modeling_ (2nd ed.). The Guilford Press.
 }
 \author{
 Ivan Jacob Agaloos Pesigan

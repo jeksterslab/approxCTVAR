@@ -1,5 +1,5 @@
 ---
-title: "approxCTVAR: Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models"
+title: "approxCTVAR: Continuous-Time and Discrete-Time Vector Autoregressive Models"
 author: "Ivan Jacob Agaloos Pesigan"
 output: rmarkdown::html_vignette
 bibliography: "vignettes.bib"
@@ -8,7 +8,7 @@ nocite: |
   @RCoreTeam-2025
   @Chow-Losardo-Park-etal-2023
 vignette: >
-  %\VignetteIndexEntry{approxCTVAR: Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models}
+  %\VignetteIndexEntry{approxCTVAR: Continuous-Time and Discrete-Time Vector Autoregressive Models}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -146,7 +146,7 @@ grouped as in the
 | `VAR2CTVAR()` | Reduced-form VAR to continuous-time VAR |
 | `SVAR2VAR()` | Structural VAR to reduced-form VAR |
 | `VAR2SVAR()` | Reduced-form VAR to structural VAR |
-| `FitCTVAR()` | Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals |
+| `FitCTVAR()` | Continuous-time parameters, intercepts, and means of a fitted VAR(1), with standard errors and confidence intervals |
 
 ## Documentation
 
@@ -155,7 +155,10 @@ See
 for package documentation,
 including the
 [transformations](https://jeksterslab.github.io/approxCTVAR/articles/transformations.html)
-vignette, which compares exact sampling and the finite-difference approximations.
+vignette, which compares exact sampling and the finite-difference approximations,
+and the
+[fitted-model](https://jeksterslab.github.io/approxCTVAR/articles/fit-ctvar.html)
+vignette, which converts the estimates of a fitted model with their uncertainty.
 
 ## Citation
 

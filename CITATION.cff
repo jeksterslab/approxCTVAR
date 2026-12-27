@@ -7,8 +7,7 @@ cff-version: 1.2.0
 message: 'To cite package "approxCTVAR" in publications use:'
 type: software
 license: MIT
-title: 'approxCTVAR: Approximate Transformations Between Continuous-Time and Discrete-Time
-  Vector Autoregressive Models'
+title: 'approxCTVAR: Continuous-Time and Discrete-Time Vector Autoregressive Models'
 version: 0.1.0
 abstract: Converts higher-order continuous-time vector autoregressive models to structural
   and reduced-form discrete-time vector autoregressive models, and back, using the
@@ -24,8 +23,7 @@ authors:
   orcid: https://orcid.org/0000-0003-4818-8420
 preferred-citation:
   type: manual
-  title: Approximate Transformations Between Continuous-Time and Discrete-Time Vector
-    Autoregressive Models
+  title: Continuous-Time and Discrete-Time Vector Autoregressive Models
   authors:
   - family-names: Pesigan
     given-names: Ivan Jacob Agaloos

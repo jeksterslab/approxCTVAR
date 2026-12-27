@@ -1,6 +1,7 @@
 #' Variable Names for FitCTVAR
 #'
-#' Takes the variable names from the dimnames of `beta`,
+#' Takes the variable names from the dimnames of `beta`
+#' (the first lag for a list),
 #' or uses `y1`, `y2`, and so on.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
@@ -16,6 +17,9 @@
 #' @keywords approxCTVAR uncertainty internal
 #' @noRd
 .FitCTVARVars <- function(beta) {
+  if (is.list(x = beta)) {
+    beta <- beta[[1]]
+  }
   vars <- rownames(x = beta)
   if (is.null(x = vars)) {
     vars <- colnames(x = beta)

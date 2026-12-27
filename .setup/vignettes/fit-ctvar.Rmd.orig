@@ -1,0 +1,404 @@
+---
+title: "Continuous-Time Parameters and Their Uncertainty from a Fitted Model"
+author: "Ivan Jacob Agaloos Pesigan"
+date: "`r Sys.Date()`"
+bibliography: "vignettes.bib"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Continuous-Time Parameters and Their Uncertainty from a Fitted Model}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  fig.path = "fig-vignettes-fit-ctvar-",
+  comment = "#>"
+)
+```
+
+`FitCTVAR()` takes the estimates of a discrete-time vector autoregressive (VAR) model and their sampling covariance matrix,
+converts them to continuous-time parameters,
+and gives a standard error and a confidence interval for every converted quantity.
+The coefficients of a discrete-time model hold only for the interval at which the data were collected,
+so conclusions drawn from them can change with the interval [@Kuiper-Ryan-2018; @Ryan-Hamaker-2022].
+The continuous-time parameters do not depend on the interval,
+and they give the discrete-time coefficients at any other interval [@Oud-Jansen-2000; @Voelkle-Oud-Davidov-etal-2012].
+
+## Model
+
+The fitted model at the interval $\Delta t$ is
+$$
+  \boldsymbol{y}_{t} = \boldsymbol{\alpha} +
+    \boldsymbol{\beta} \boldsymbol{y}_{t - \Delta t} +
+    \boldsymbol{\epsilon}_{t},
+  \qquad
+  \boldsymbol{\epsilon}_{t} \sim \mathcal{N}\left(\boldsymbol{0}, \boldsymbol{\Psi}\right).
+$$
+The continuous-time model is
+$$
+  \mathrm{d}\boldsymbol{y}(t) = \left[\boldsymbol{\iota} +
+    \boldsymbol{\Phi} \boldsymbol{y}(t)\right] \mathrm{d}t +
+    \boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d}\boldsymbol{W}(t).
+$$
+
+`FitCTVAR()` converts by two routes.
+The exact route solves the stochastic differential equation:
+$$
+\begin{aligned}
+  \boldsymbol{\Phi} &= \log\left(\boldsymbol{\beta}\right) / \Delta t, \\
+  \boldsymbol{\beta}(h) &= \exp\left(\boldsymbol{\Phi} h\right), \\
+  \boldsymbol{\Psi}(h) &= \int_{0}^{h} \exp\left(\boldsymbol{\Phi} s\right)
+    \boldsymbol{\Sigma} \exp\left(\boldsymbol{\Phi}^{\prime} s\right) \mathrm{d}s.
+\end{aligned}
+$$
+The integral is computed with the matrix exponential of @VanLoan-1978.
+The approximate route uses the backward finite difference of @Chow-Losardo-Park-etal-2023:
+$$
+\begin{aligned}
+  \boldsymbol{\Phi} &= \left(\boldsymbol{I} - \boldsymbol{\beta}^{-1}\right) / \Delta t, \\
+  \boldsymbol{\beta}(h) &= \left(\boldsymbol{I} - h \boldsymbol{\Phi}\right)^{-1}.
+\end{aligned}
+$$
+
+## A fitted model
+
+`FitCTVAR()` reads any fitted model with `coef()` and `vcov()` methods,
+for example a `dynr` or an `OpenMx` fit,
+or a list with the elements `coef` and `vcov`.
+Here we simulate 1,000 daily observations of two variables
+and fit a VAR(1) by least squares, one regression per variable [@Lutkepohl-2005].
+
+```{r data}
+set.seed(42)
+n <- 1000
+alpha <- c(0.5, 0.2)
+beta <- matrix(data = c(0.6, 0.2, 0.1, 0.5), nrow = 2)
+psi <- matrix(data = c(0.3, 0.05, 0.05, 0.4), nrow = 2)
+noise <- matrix(data = rnorm(n = 2 * n), ncol = 2) %*% chol(x = psi)
+y <- matrix(data = 0, nrow = n, ncol = 2)
+y[1, ] <- solve(a = diag(2) - beta, b = alpha)
+for (t in 2:n) {
+  y[t, ] <- alpha + beta %*% y[t - 1, ] + noise[t, ]
+}
+```
+
+The estimates get names, and the names are all that `FitCTVAR()` needs to find them.
+The large-sample covariance matrix of the residual covariances is
+$2 \boldsymbol{D}^{+} \left(\boldsymbol{\Psi} \otimes \boldsymbol{\Psi}\right) \boldsymbol{D}^{+ \prime} / n$,
+where $\boldsymbol{D}^{+}$ is the generalized inverse of the duplication matrix,
+and it is independent of the coefficients [@Lutkepohl-2005].
+
+```{r fit}
+x <- cbind(1, y[-n, ])
+coefs <- solve(a = crossprod(x), b = crossprod(x, y[-1, ]))
+resid <- y[-1, ] - x %*% coefs
+psi_hat <- crossprod(resid) / (n - 1)
+d_plus <- rbind(c(1, 0, 0, 0), c(0, 0.5, 0.5, 0), c(0, 0, 0, 1))
+est <- c(c(coefs), psi_hat[lower.tri(psi_hat, diag = TRUE)])
+names(est) <- c(
+  "alpha_1", "beta_1_1", "beta_1_2",
+  "alpha_2", "beta_2_1", "beta_2_2",
+  "psi_1_1", "psi_2_1", "psi_2_2"
+)
+vcov_est <- matrix(data = 0, nrow = 9, ncol = 9)
+vcov_est[1:6, 1:6] <- kronecker(psi_hat, solve(crossprod(x)))
+vcov_est[7:9, 7:9] <- 2 * d_plus %*%
+  kronecker(psi_hat, psi_hat) %*% t(d_plus) / (n - 1)
+dimnames(vcov_est) <- list(names(est), names(est))
+fit <- list(coef = est, vcov = vcov_est)
+round(cbind(est, se = sqrt(diag(vcov_est))), digits = 3)
+```
+
+## Drift, diffusion, and other intervals
+
+`beta` and `psi` are matrices of parameter names.
+The row of `beta` is the outcome and the column is the predictor.
+Only the lower triangle of `psi` is read,
+and `NA` fixes an element at zero.
+
+```{r drift}
+library(approxCTVAR)
+vars <- c("x", "y")
+beta_names <- matrix(
+  data = c("beta_1_1", "beta_2_1", "beta_1_2", "beta_2_2"),
+  nrow = 2,
+  dimnames = list(vars, vars)
+)
+psi_names <- matrix(
+  data = c("psi_1_1", "psi_2_1", NA, "psi_2_2"),
+  nrow = 2,
+  dimnames = list(vars, vars)
+)
+out <- FitCTVAR(
+  object = fit,
+  beta = beta_names,
+  psi = psi_names,
+  delta_t = 1,
+  intervals = c(0.5, 1, 2)
+)
+tab <- summary(out)
+tab[tab$quantity == "drift", ]
+tab[tab$quantity == "beta" & tab$row == "y" & tab$col == "x", ]
+```
+
+At $h = \Delta t$ both routes return the estimate of $\boldsymbol{\beta}$ itself.
+
+## Uncertainty
+
+`method` selects how the uncertainty of the estimates is carried to the converted quantities.
+
+- `"delta"`: the delta method [@Oehlert-1992], with normal-theory intervals.
+- `"mc"`: the Monte Carlo method [@MacKinnon-Lockwood-Williams-2004; @Pesigan-Cheung-2024], with percentile intervals.
+  @Pesigan-Russell-Chow-2025a compare these methods for continuous-time mediation models.
+- `"boot"`: bootstrap estimates of the discrete-time model [@Efron-Tibshirani-1993], given in `boot`, one row per replicate, with percentile intervals.
+
+```{r mc}
+out_mc <- FitCTVAR(
+  object = fit,
+  beta = beta_names,
+  psi = psi_names,
+  method = "mc",
+  R = 1000L,
+  seed = 42
+)
+confint(out, parm = "exact:drift[y,x]")
+confint(out_mc, parm = "exact:drift[y,x]")
+```
+
+A draw can have no continuous-time counterpart,
+for example when $\boldsymbol{\beta}$ has no real logarithm or the drift is not stable.
+Such draws are dropped and counted by the stage at which they fail.
+
+```{r failures}
+out_mc$failures
+```
+
+## Numerical and analytic derivatives
+
+The delta method needs the Jacobian $\boldsymbol{J}$ of the converted quantities with respect to the estimates.
+`jacobian = "numerical"` (the default) differentiates numerically,
+and `jacobian = "analytic"` uses the chain rule.
+The derivative of the matrix exponential in the direction $\boldsymbol{E}$, its Fr&eacute;chet derivative
+$L\left(\boldsymbol{A}, \boldsymbol{E}\right)$,
+is a block of the exponential of a larger matrix [@Mathias-1996; @Najfeld-Havel-1995],
+the device that @VanLoan-1978 uses for the covariance integral:
+$$
+  \exp\left(
+  \begin{array}{cc}
+    \boldsymbol{A} & \boldsymbol{0} \\
+    \boldsymbol{E} & \boldsymbol{A}
+  \end{array}
+  \right) =
+  \left(
+  \begin{array}{cc}
+    \exp\left(\boldsymbol{A}\right) & \boldsymbol{0} \\
+    L\left(\boldsymbol{A}, \boldsymbol{E}\right) & \exp\left(\boldsymbol{A}\right)
+  \end{array}
+  \right).
+$$
+The derivative of the matrix logarithm is the inverse of this linear map [@Higham-2008].
+@AlMohy-Higham-2009 and @AlMohy-Higham-Relton-2013 give other algorithms for the two derivatives.
+
+```{r jacobian}
+out_analytic <- FitCTVAR(
+  object = fit,
+  beta = beta_names,
+  psi = psi_names,
+  delta_t = 1,
+  intervals = c(0.5, 1, 2),
+  jacobian = "analytic"
+)
+all.equal(vcov(out), vcov(out_analytic), tolerance = 1e-6)
+```
+
+The two agree up to the error of the numerical derivative.
+The analytic Jacobian is faster with several variables; it is for first-order models.
+
+## Intercepts and means
+
+With `alpha`, the names of the intercepts,
+the output also has the continuous-time intercept $\boldsymbol{\iota}$ (`iota`),
+the intercept at each interval (`alpha`),
+and the mean of the process (`mean`):
+$$
+  \boldsymbol{\alpha}(h) = \int_{0}^{h} \exp\left(\boldsymbol{\Phi} s\right)
+    \boldsymbol{\iota} \, \mathrm{d}s,
+  \qquad
+  \boldsymbol{\mu} = - \boldsymbol{\Phi}^{-1} \boldsymbol{\iota}.
+$$
+The approximate route replaces the integral with
+$h \left(\boldsymbol{I} - h \boldsymbol{\Phi}\right)^{-1} \boldsymbol{\iota}$.
+
+```{r alpha}
+out_alpha <- FitCTVAR(
+  object = fit,
+  beta = beta_names,
+  psi = psi_names,
+  alpha = c("alpha_1", "alpha_2"),
+  delta_t = 1,
+  intervals = c(0.5, 1, 2)
+)
+tab <- summary(out_alpha)
+tab[tab$quantity %in% c("iota", "alpha", "mean"), ]
+```
+
+The mean does not depend on the interval, so both routes give
+$\left(\boldsymbol{I} - \boldsymbol{\beta}\right)^{-1} \boldsymbol{\alpha}$,
+with the same standard error.
+
+## Comparing the routes
+
+`plot()` draws a quantity against the interval, with a pointwise confidence band,
+one panel per coefficient (row: outcome; column: predictor).
+A fine grid of intervals gives a smooth curve.
+
+```{r plot, fig.width=7, fig.height=6, fig.alt="Four panels of autoregressive and cross-lagged coefficients against the interval, each with one line and band for the exact route and one for the approximate route. The lines cross at an interval of one."}
+grid <- FitCTVAR(
+  object = fit,
+  beta = beta_names,
+  psi = psi_names,
+  delta_t = 1,
+  intervals = seq(from = 0.25, to = 6, by = 0.25)
+)
+plot(grid)
+```
+
+The cross-lagged coefficients rise and then fall with the interval,
+so a coefficient at one interval does not rank the effects in general [@Kuiper-Ryan-2018].
+The routes agree at $h = \Delta t$, where both return the estimates,
+and separate away from it.
+`route = "difference"` gives the approximate minus the exact value,
+which is the discretization error of the finite difference [@Chow-Losardo-Park-etal-2023] at the estimates.
+Its standard error accounts for the two values coming from the same estimates.
+
+```{r difference}
+tab <- summary(out, route = "difference")
+tab[tab$quantity %in% c("drift", "beta"), ]
+```
+
+```{r plot-difference, fig.width=7, fig.height=6, fig.alt="Four panels of the approximate minus the exact coefficient against the interval, with a confidence band. Every line is zero at an interval of one."}
+plot(grid, route = "difference")
+```
+
+## Structural models
+
+A structural VAR also has the coefficients of one variable on another at the same occasion [@Lutkepohl-2005]:
+$$
+  \boldsymbol{y}_{t} = \boldsymbol{\alpha}^{\ast} +
+    \boldsymbol{\beta}_{0}^{\ast} \boldsymbol{y}_{t} +
+    \boldsymbol{\beta}_{1}^{\ast} \boldsymbol{y}_{t - \Delta t} +
+    \boldsymbol{\epsilon}_{t}^{\ast}.
+$$
+Its reduced form has
+$\boldsymbol{\beta} = \left(\boldsymbol{I} - \boldsymbol{\beta}_{0}^{\ast}\right)^{-1} \boldsymbol{\beta}_{1}^{\ast}$
+and
+$\boldsymbol{\Psi} = \left(\boldsymbol{I} - \boldsymbol{\beta}_{0}^{\ast}\right)^{-1}
+\boldsymbol{\Psi}^{\ast}
+\left(\boldsymbol{I} - \boldsymbol{\beta}_{0}^{\ast}\right)^{-1 \prime}$.
+We fit the recursive model in which `x` predicts `y` at the same occasion.
+Its two errors are uncorrelated, so each equation is an ordinary regression.
+
+```{r svar-fit}
+Regress <- function(outcome, design) {
+  xtx_inv <- solve(a = crossprod(design))
+  b <- c(xtx_inv %*% crossprod(design, outcome))
+  s2 <- mean((outcome - design %*% b)^2)
+  list(est = c(b, s2), vcov = rbind(
+    cbind(s2 * xtx_inv, 0),
+    c(rep(x = 0, times = length(b)), 2 * s2^2 / length(outcome))
+  ))
+}
+eq_x <- Regress(outcome = y[-1, 1], design = x)
+eq_y <- Regress(outcome = y[-1, 2], design = cbind(x, y[-1, 1]))
+est_svar <- c(eq_x$est, eq_y$est)
+names(est_svar) <- c(
+  "alpha_1", "beta_1_1", "beta_1_2", "psi_1_1",
+  "alpha_2", "beta_2_1", "beta_2_2", "beta_0_2_1", "psi_2_2"
+)
+vcov_svar <- matrix(data = 0, nrow = 9, ncol = 9)
+vcov_svar[1:4, 1:4] <- eq_x$vcov
+vcov_svar[5:9, 5:9] <- eq_y$vcov
+dimnames(vcov_svar) <- list(names(est_svar), names(est_svar))
+```
+
+`beta_0` names the contemporaneous coefficients,
+and `beta` and `psi` then name the structural parameters.
+
+```{r svar}
+out_svar <- FitCTVAR(
+  object = list(coef = est_svar, vcov = vcov_svar),
+  beta = beta_names,
+  psi = matrix(data = c("psi_1_1", NA, NA, "psi_2_2"), nrow = 2),
+  delta_t = 1,
+  beta_0 = matrix(data = c(NA, "beta_0_2_1", NA, NA), nrow = 2)
+)
+tab <- summary(out_svar)
+tab[tab$route == "exact" & tab$quantity %in% c("drift", "diffusion"), ]
+```
+
+This recursive model fits the data exactly as well as the reduced-form model,
+so the drift, the diffusion, and their standard errors equal those above.
+
+```{r svar-check}
+same <- out_svar$key$name[
+  out_svar$key$quantity %in% c("drift", "diffusion")
+]
+all.equal(coef(out_svar)[same], coef(out)[same])
+all.equal(sqrt(diag(vcov(out_svar)))[same], sqrt(diag(vcov(out)))[same])
+```
+
+The approximate route also returns a structural form at each interval
+(`beta_0_star`, `beta_star`, and `psi_star`).
+It is the normalization of @Chow-Losardo-Park-etal-2023,
+with $\boldsymbol{\beta}_{1}^{\ast}(h) = h^{-1} \boldsymbol{I}$,
+and not the recursive identification of the fitted model.
+
+## Higher-order models
+
+For a VAR($p$), `beta` is a list with one matrix of names per lag.
+The continuous-time model is then a $p$-th order differential equation [@Chow-Losardo-Park-etal-2023],
+for $p = 2$
+$$
+  \frac{\mathrm{d}^{2} \boldsymbol{y}(t)}{\mathrm{d} t^{2}} = \boldsymbol{\iota} +
+    \boldsymbol{\Phi}_{0} \boldsymbol{y}(t) +
+    \boldsymbol{\Phi}_{1} \frac{\mathrm{d} \boldsymbol{y}(t)}{\mathrm{d} t} +
+    \boldsymbol{\zeta}(t),
+$$
+where $\boldsymbol{\zeta}(t)$ is white noise with covariance $\boldsymbol{\Sigma}$.
+For one variable this is a damped oscillator:
+$\Phi_{0} < 0$ pulls the variable back to its equilibrium, and $\Phi_{1} < 0$ damps the oscillation.
+
+```{r ar2}
+set.seed(42)
+z <- as.numeric(arima.sim(model = list(ar = c(1.4, -0.5)), n = 1000))
+lags <- cbind(z[2:999], z[1:998])
+eq_z <- Regress(outcome = z[3:1000], design = lags)
+names(eq_z$est) <- c("b_1", "b_2", "psi")
+dimnames(eq_z$vcov) <- list(names(eq_z$est), names(eq_z$est))
+out_p2 <- FitCTVAR(
+  object = list(coef = eq_z$est, vcov = eq_z$vcov),
+  beta = list(
+    matrix(data = "b_1", dimnames = list("z", "z")),
+    matrix(data = "b_2")
+  ),
+  psi = matrix(data = "psi"),
+  delta_t = 1,
+  intervals = c(0.5, 1)
+)
+summary(out_p2)
+```
+
+`drift_0` and `drift_1` are $\boldsymbol{\Phi}_{0}$ and $\boldsymbol{\Phi}_{1}$.
+Only the approximate route is available when $p > 1$:
+the logarithm of the companion matrix of a VAR($p$) is not, in general,
+the companion matrix of a $p$-th order differential equation.
+
+```{r ar2-exact}
+out_p2$admissibility$exact$message
+```
+
+## References

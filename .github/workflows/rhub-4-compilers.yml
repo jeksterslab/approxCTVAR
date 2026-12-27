@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RPROJECT_SNAPSHOT: ${{ needs.image.outputs.snapshot }}
-      GITHUB_PAT: ${{ secrets.PAT }}
+      GITHUB_PAT: ${{ github.token }}
       GITHUB_ACTIONS: "true"
     strategy:
       fail-fast: false
@@ -107,8 +107,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          R -q -e 'if (!require("pak")) install.packages("pak", repos = sprintf("https://r-lib.github.io/p/pak/stable/%s/%s/%s", .Platform$pkgType, R.Version()$os, R.Version()$arch))'
-          R -q -e 'pak::pkg_install(c("deps::.", "any::rcmdcheck"), dependencies = TRUE)'
+          # the plan can rebuild pak while it runs (corrupt pak.rdb): run a copy of
+          # the container's pak, first on the path, since pak's worker loads that one
+          R -q -e 'dir.create("/tmp/pak-lib"); stopifnot(file.copy(find.package("pak"), "/tmp/pak-lib", recursive = TRUE))'
+          # Config/rProject/rhub-ignore in DESCRIPTION: pak refs (pkg=?ignore) for
+          # suggested packages that an r-hub container cannot install or load;
+          # only the rhub workflows read it (the other checks keep the package)
+          R -q -e 'lib <- .libPaths()[1]; .libPaths(c("/tmp/pak-lib", .libPaths())); ign <- read.dcf("DESCRIPTION", fields = "Config/rProject/rhub-ignore")[1, 1]; ign <- if (is.na(ign)) character() else strsplit(trimws(ign), "[, \n\t]+")[[1]]; env <- Sys.getenv("GITHUB_ENV"); if (length(ign) > 0L && nzchar(env)) cat("_R_CHECK_FORCE_SUGGESTS_=false\n", file = env, append = TRUE); pak::pkg_install(c("deps::.", "any::rcmdcheck", ign), lib = lib, dependencies = TRUE)'
 
       - name: R-CMD-check
         uses: r-lib/actions/check-r-package@v2

@@ -1,5 +1,5 @@
 Package: approxCTVAR
-Title: Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models
+Title: Continuous-Time and Discrete-Time Vector Autoregressive Models
 Version: 0.1.0
 Authors@R: c(
     person(given = "Ivan Jacob Agaloos",
@@ -24,11 +24,11 @@ Encoding: UTF-8
 Depends:
     R (>= 4.3.0)
 Imports:
+    graphics,
+    grDevices,
     numDeriv,
     simStateSpace (>= 1.2.17),
     stats
-Remotes:
-    jeksterslab/simStateSpace
 Suggests:
     knitr,
     OpenMx,

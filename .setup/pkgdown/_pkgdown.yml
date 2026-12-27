@@ -35,11 +35,13 @@ reference:
   - coef.fitctvar
   - vcov.fitctvar
   - confint.fitctvar
+  - plot.fitctvar
 
 articles:
 - title: Examples
   contents:
   - transformations
+  - fit-ctvar
 - title: Session Information
   contents:
   - session
