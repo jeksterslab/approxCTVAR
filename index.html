@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models • approxCTVAR</title>
+<title>Continuous-Time and Discrete-Time Vector Autoregressive Models • approxCTVAR</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Roboto-0.5.0/font.css" rel="stylesheet">
@@ -12,7 +12,7 @@
 <link href="deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Continuous-Time and Discrete-Time Vector Autoregressive Models">
 <meta name="description" content="Converts higher-order continuous-time vector autoregressive models to structural and reduced-form discrete-time vector autoregressive models, and back, using the backward finite-difference approximations in Chow et al. (2023) &lt;isbn:978-1-4625-5072-2&gt;. Interval noise is computed exactly with the matrix exponential functions in simStateSpace. Converts the estimates of a fitted first-order model to continuous-time parameters, by the exact and the approximate route, with delta-method, Monte Carlo, or bootstrap standard errors and confidence intervals.">
 <meta property="og:description" content="Converts higher-order continuous-time vector autoregressive models to structural and reduced-form discrete-time vector autoregressive models, and back, using the backward finite-difference approximations in Chow et al. (2023) &lt;isbn:978-1-4625-5072-2&gt;. Interval noise is computed exactly with the matrix exponential functions in simStateSpace. Converts the estimates of a fitted first-order model to continuous-time parameters, by the exact and the approximate route, with delta-method, Monte Carlo, or bootstrap standard errors and confidence intervals.">
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -215,7 +215,7 @@
 </tr>
 <tr>
 <td><code><a href="reference/FitCTVAR.html">FitCTVAR()</a></code></td>
-<td>Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals</td>
+<td>Continuous-time parameters, intercepts, and means of a fitted VAR(1), with standard errors and confidence intervals</td>
 </tr>
 </tbody>
 </table>
@@ -223,7 +223,7 @@
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
 </h2>
-<p>See <a href="https://jeksterslab.github.io/approxCTVAR/index.html">GitHub Pages</a> for package documentation, including the <a href="https://jeksterslab.github.io/approxCTVAR/articles/transformations.html">transformations</a> vignette, which compares exact sampling and the finite-difference approximations.</p>
+<p>See <a href="https://jeksterslab.github.io/approxCTVAR/index.html">GitHub Pages</a> for package documentation, including the <a href="https://jeksterslab.github.io/approxCTVAR/articles/transformations.html">transformations</a> vignette, which compares exact sampling and the finite-difference approximations, and the <a href="https://jeksterslab.github.io/approxCTVAR/articles/fit-ctvar.html">fitted-model</a> vignette, which converts the estimates of a fitted model with their uncertainty.</p>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>

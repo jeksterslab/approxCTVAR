@@ -1,11 +1,12 @@
-pandoc: '3.14'
+pandoc: '3.15'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   approxCTVAR: approxCTVAR.html
+  fit-ctvar: fit-ctvar.html
   session: session.html
   transformations: transformations.html
-last_built: 2026-12-14T03:52Z
+last_built: 2026-12-28T03:59Z
 urls:
   reference: https://jeksterslab.github.io/approxCTVAR//reference
   article: https://jeksterslab.github.io/approxCTVAR//articles

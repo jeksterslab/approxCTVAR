@@ -37,3 +37,5 @@
   \`fitctvar\`
 - [`confint(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/confint.fitctvar.md)
   : Confidence Intervals Method for an Object of Class \`fitctvar\`
+- [`plot(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/plot.fitctvar.md)
+  : Plot Method for an Object of Class \`fitctvar\`

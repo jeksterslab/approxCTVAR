@@ -1,4 +1,4 @@
-# approxCTVAR: Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models
+# approxCTVAR: Continuous-Time and Discrete-Time Vector Autoregressive Models
 
 [![CRAN
 Status](https://www.r-pkg.org/badges/version/approxCTVAR)](https://cran.r-project.org/package=approxCTVAR)
@@ -142,7 +142,7 @@ innovation covariance is exact in both.
 `#> [2,] -0.003852857  0.005004384`\
 [`tcrossprod`](https://rdrr.io/r/base/crossprod.html)`(``x ``=`` ``approx``$``psi_l``)`` ``-`` `[`tcrossprod`](https://rdrr.io/r/base/crossprod.html)`(``x ``=`` ``exact``$``psi_l``)`\
 `#>              [,1]          [,2]`\
-`#> [1,] 8.881784e-16  2.775558e-17`\
+`#> [1,] 0.000000e+00  2.775558e-17`\
 `#> [2,] 2.775558e-17 -8.881784e-16`
 
 ## Other Features
@@ -159,7 +159,7 @@ index](https://jeksterslab.github.io/approxCTVAR/reference/index.html).
 | [`VAR2CTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2CTVAR.md) | Reduced-form VAR to continuous-time VAR |
 | [`SVAR2VAR()`](https://jeksterslab.github.io/approxCTVAR/reference/SVAR2VAR.md) | Structural VAR to reduced-form VAR |
 | [`VAR2SVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2SVAR.md) | Reduced-form VAR to structural VAR |
-| [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md) | Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals |
+| [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md) | Continuous-time parameters, intercepts, and means of a fitted VAR(1), with standard errors and confidence intervals |
 
 ## Documentation
 
@@ -167,7 +167,10 @@ See [GitHub Pages](https://jeksterslab.github.io/approxCTVAR/index.html)
 for package documentation, including the
 [transformations](https://jeksterslab.github.io/approxCTVAR/articles/transformations.html)
 vignette, which compares exact sampling and the finite-difference
-approximations.
+approximations, and the
+[fitted-model](https://jeksterslab.github.io/approxCTVAR/articles/fit-ctvar.html)
+vignette, which converts the estimates of a fitted model with their
+uncertainty.
 
 ## Citation
 

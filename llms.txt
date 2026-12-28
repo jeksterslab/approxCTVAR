@@ -143,7 +143,7 @@ index](https://jeksterslab.github.io/approxCTVAR/reference/index.html).
 | [`VAR2CTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2CTVAR.md) | Reduced-form VAR to continuous-time VAR |
 | [`SVAR2VAR()`](https://jeksterslab.github.io/approxCTVAR/reference/SVAR2VAR.md) | Structural VAR to reduced-form VAR |
 | [`VAR2SVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2SVAR.md) | Reduced-form VAR to structural VAR |
-| [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md) | Continuous-time parameters of a fitted VAR(1), with standard errors and confidence intervals |
+| [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md) | Continuous-time parameters, intercepts, and means of a fitted VAR(1), with standard errors and confidence intervals |
 
 ## Documentation
 
@@ -151,7 +151,10 @@ See [GitHub Pages](https://jeksterslab.github.io/approxCTVAR/index.html)
 for package documentation, including the
 [transformations](https://jeksterslab.github.io/approxCTVAR/articles/transformations.html)
 vignette, which compares exact sampling and the finite-difference
-approximations.
+approximations, and the
+[fitted-model](https://jeksterslab.github.io/approxCTVAR/articles/fit-ctvar.html)
+vignette, which converts the estimates of a fitted model with their
+uncertainty.
 
 ## Citation
 
@@ -209,6 +212,8 @@ computing*. R Foundation for Statistical Computing.
   \`fitctvar\`
 - [`confint(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/confint.fitctvar.md)
   : Confidence Intervals Method for an Object of Class \`fitctvar\`
+- [`plot(`*`<fitctvar>`*`)`](https://jeksterslab.github.io/approxCTVAR/reference/plot.fitctvar.md)
+  : Plot Method for an Object of Class \`fitctvar\`
 
 # Articles
 
@@ -216,6 +221,8 @@ computing*. R Foundation for Statistical Computing.
 
 - [Transformations between Discrete-Time and Continuous-Time
   Models](https://jeksterslab.github.io/approxCTVAR/articles/transformations.md):
+- [Continuous-Time Parameters and Their Uncertainty from a Fitted
+  Model](https://jeksterslab.github.io/approxCTVAR/articles/fit-ctvar.md):
 
 ### Session Information
 

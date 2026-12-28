@@ -11,23 +11,19 @@ in the time units of the continuous-time model.
 
 Consider a first-order linear stochastic differential equation (SDE):
 ``` math
-\begin{equation}
-  \mathrm{d}\boldsymbol{\eta}(t) = \left[\boldsymbol{\iota} + \boldsymbol{\Phi}
+\mathrm{d}\boldsymbol{\eta}(t) = \left[\boldsymbol{\iota} + \boldsymbol{\Phi}
     \boldsymbol{\eta}(t)\right] \, \mathrm{d}t +
       \boldsymbol{L}\, \mathrm{d}\boldsymbol{W}(t),
-\end{equation}
 ```
 where $`\boldsymbol{\iota}`$ is the intercept, $`\boldsymbol{\Phi}`$ the
 drift, and
 $`\boldsymbol{\Sigma} = \boldsymbol{L}\boldsymbol{L}^{\prime}`$ the
 diffusion covariance. The exactly sampled state-space dynamic model is
 ``` math
-\begin{equation}
-  \boldsymbol{\eta}_{t} = \boldsymbol{\alpha}_{h} + \boldsymbol{\beta}_{h}
+\boldsymbol{\eta}_{t} = \boldsymbol{\alpha}_{h} + \boldsymbol{\beta}_{h}
     \boldsymbol{\eta}_{t - h} + \boldsymbol{\epsilon}_{t},
   \qquad
   \boldsymbol{\epsilon}_{t}\sim \mathcal{N}\left(\boldsymbol{0}, \boldsymbol{\Psi}_{h}\right).
-\end{equation}
 ```
 
 The transformations apply to the dynamic model. A measurement equation,
@@ -48,14 +44,14 @@ specified separately when simulating observations.
 
 Exact sampling uses
 ``` math
-\begin{align}
+\begin{aligned}
   \boldsymbol{\beta}_{h} &= \exp\left(\boldsymbol{\Phi} h\right), \\
   \boldsymbol{\alpha}_{h} &= \int_{0}^{h}
     \exp\left(\boldsymbol{\Phi} s\right)\boldsymbol{\iota}\, \mathrm{d}s, \\
   \boldsymbol{\Psi}_{h} &= \int_{0}^{h}
     \exp\left(\boldsymbol{\Phi} s\right)\boldsymbol{\Sigma}
     \exp\left(\boldsymbol{\Phi}^{\prime} s\right)\, \mathrm{d}s.
-\end{align}
+\end{aligned}
 ```
 The implementation evaluates these integrals with block matrix
 exponentials. It also works when the drift is singular, including
@@ -166,20 +162,16 @@ branch.
 
 A vector autoregressive model of order $`p`$, VAR($`p`$), is
 ``` math
-\begin{equation}
-  \boldsymbol{y}_{t} = \boldsymbol{\alpha} +
+\boldsymbol{y}_{t} = \boldsymbol{\alpha} +
       \sum_{j = 1}^{p}\boldsymbol{\beta}_{j}\boldsymbol{y}_{t - jh} +
       \boldsymbol{\epsilon}_{t},
-\end{equation}
 ```
 and a structural vector autoregressive model, SVAR($`p`$), is
 ``` math
-\begin{equation}
-  \boldsymbol{y}_{t} = \boldsymbol{\alpha}^{\ast} +
+\boldsymbol{y}_{t} = \boldsymbol{\alpha}^{\ast} +
       \boldsymbol{\beta}_{0}^{\ast}\boldsymbol{y}_{t} +
       \sum_{j = 1}^{p}\boldsymbol{\beta}_{j}^{\ast}\boldsymbol{y}_{t - jh} +
       \boldsymbol{\epsilon}_{t}^{\ast}.
-\end{equation}
 ```
 Let $`\boldsymbol{M} = \boldsymbol{I} - \boldsymbol{\beta}_{0}^{\ast}`$.
 Then
@@ -194,11 +186,9 @@ A reduced-form VAR does not uniquely identify a general SVAR.
 [`VAR2SVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/VAR2SVAR.md)
 chooses the specific Table 1D normalization
 ``` math
-\begin{equation}
-  \boldsymbol{M} = (-1)^{p + 1}h^{-p}\boldsymbol{\beta}_{p}^{-1},
+\boldsymbol{M} = (-1)^{p + 1}h^{-p}\boldsymbol{\beta}_{p}^{-1},
   \qquad
   \boldsymbol{\beta}_{p}^{\ast} = (-1)^{p + 1}h^{-p}\boldsymbol{I}.
-\end{equation}
 ```
 The final lag matrix must therefore be nonsingular. The contemporaneous
 matrix need not have a zero diagonal. This normalization alone does not
@@ -222,18 +212,13 @@ establish a causal interpretation.
 `  alpha_star ``=`` ``svar``$``alpha_star``,`\
 `  beta_0_star ``=`` ``svar``$``beta_0_star``,`\
 `  beta_star ``=`` ``svar``$``beta_star``,`\
-`  psi_star_l ``=`` ``svar``$``psi_star_l``,`\
-`  delta_t ``=`` ``delta_t`\
+`  psi_star_l ``=`` ``svar``$``psi_star_l`\
 `)`\
-`` #> Error in `approxCTVAR::SVAR2VAR()`: ``\
-`#> ! unused argument (delta_t = delta_t)`\
 [`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`\
 `  `[`isTRUE`](https://rdrr.io/r/base/Logic.html)`(``x ``=`` `[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(``target ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``back``$``alpha``)``, current ``=`` ``var``$``alpha``)``)``,`\
 `  `[`isTRUE`](https://rdrr.io/r/base/Logic.html)`(``x ``=`` `[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(``target ``=`` ``back``$``beta``, current ``=`` ``var``$``beta``)``)``,`\
 `  `[`isTRUE`](https://rdrr.io/r/base/Logic.html)`(``x ``=`` `[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(``target ``=`` `[`tcrossprod`](https://rdrr.io/r/base/crossprod.html)`(``x ``=`` ``back``$``psi_l``)``, current ``=`` `[`tcrossprod`](https://rdrr.io/r/base/crossprod.html)`(``x ``=`` ``var``$``psi_l``)``)``)`\
-`)`\
-`#> Error:`\
-`#> ! object 'back' not found`
+`)`
 
 ## Finite-difference CTVAR transformations
 
@@ -244,13 +229,13 @@ $`\boldsymbol{S}_{p} = -\boldsymbol{I}`$. These are derivative
 coefficients, not VAR lag coefficients. Using the backward differences
 of Equation (19) gives
 ``` math
-\begin{align}
+\begin{aligned}
   \boldsymbol{\beta}_{0}^{\ast} &= \boldsymbol{I} +
     \sum_{m = 0}^{p}\boldsymbol{S}_{m} h^{-m}, \\
   \boldsymbol{\beta}_{j}^{\ast} &= (-1)^{j}
     \sum_{m = j}^{p}\binom{m}{j}\boldsymbol{S}_{m} h^{-m},
     \qquad j = 1, \ldots, p.
-\end{align}
+\end{aligned}
 ```
 The constant term maps as
 $`\boldsymbol{\alpha}^{\ast} = \boldsymbol{\iota}`$. Following Equation
@@ -340,14 +325,12 @@ diffusion are rejected.
 
 `CTVAR2SSM()` uses the state
 ``` math
-\begin{equation}
-  \boldsymbol{x} = \left(
+\boldsymbol{x} = \left(
     \boldsymbol{y}^{\prime},
     \left[\boldsymbol{y}^{(1)}\right]^{\prime},
     \ldots,
     \left[\boldsymbol{y}^{(p - 1)}\right]^{\prime}
   \right)^{\prime}.
-\end{equation}
 ```
 Its drift has identity blocks on the block superdiagonal and
 $`\boldsymbol{S}_{0}, \ldots, \boldsymbol{S}_{p - 1}`$ on the last block
@@ -358,12 +341,10 @@ For example, consider a position driven by a noisy velocity. With zero
 restoring and damping coefficients and diffusion variance $`4`$, the
 exact transition and interval covariance are
 ``` math
-\begin{equation}
-  \boldsymbol{\beta}_{h} = \left( \begin{array}{cc} 1 & h \\ 0 & 1 \end{array} \right),
+\boldsymbol{\beta}_{h} = \left( \begin{array}{cc} 1 & h \\ 0 & 1 \end{array} \right),
   \qquad
   \boldsymbol{\Psi}_{h} = 4
     \left( \begin{array}{cc} \frac{h^{3}}{3} & \frac{h^{2}}{2} \\ \frac{h^{2}}{2} & h \end{array} \right).
-\end{equation}
 ```
 
 \

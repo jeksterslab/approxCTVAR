@@ -6,7 +6,13 @@ Confidence Intervals Method for an Object of Class \`fitctvar\`
 
 ``` r
 # S3 method for class 'fitctvar'
-confint(object, parm = NULL, level = 0.95, ...)
+confint(
+  object,
+  parm = NULL,
+  level = 0.95,
+  route = c("both", "exact", "approximate", "difference"),
+  ...
+)
 ```
 
 ## Arguments
@@ -24,6 +30,12 @@ confint(object, parm = NULL, level = 0.95, ...)
 - level:
 
   The confidence level required.
+
+- route:
+
+  Character string. \`"both"\` (default), \`"exact"\`,
+  \`"approximate"\`, or \`"difference"\` (approximate minus exact); see
+  \[summary.fitctvar()\].
 
 - ...:
 

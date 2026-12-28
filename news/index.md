@@ -21,6 +21,35 @@
   estimates, with counts of the draws that fail by stage (innovation
   covariance, real logarithm, singular transition matrix, diffusion,
   stability).
+- [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md)
+  argument `alpha` (names of the intercepts): the continuous-time
+  intercept, the intercept at other intervals, and the mean of the
+  process, by both routes, with their uncertainty.
+- [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md)
+  argument `beta_0` (names of the contemporaneous coefficients):
+  converts a fitted structural model through its reduced form; the
+  approximate route also returns the structural form at each interval.
+- [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md)
+  argument `beta` also takes a list of matrices, one per lag, for fits
+  of order two and higher (approximate route).
+- [`summary()`](https://rdrr.io/r/base/summary.html) and
+  [`confint()`](https://rdrr.io/r/stats/confint.html) argument `route`:
+  one route, or the `"difference"` between the approximate and the exact
+  route, with its own standard errors and confidence intervals.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
+  class `fitctvar`: a quantity against the interval, with a confidence
+  band, by route or for the difference.
+- [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md)
+  argument `jacobian`: numerical (default) or analytic derivatives for
+  the delta method (first-order models).
+- [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md)
+  is faster with many intervals, about nine times for one Monte Carlo
+  draw with four variables and 139 intervals: one eigendecomposition of
+  the drift serves all intervals.
+- Vignette *Continuous-Time Parameters and Their Uncertainty from a
+  Fitted Model* (`fit-ctvar`), and references for the delta, Monte
+  Carlo, and bootstrap methods on the help page of
+  [`FitCTVAR()`](https://jeksterslab.github.io/approxCTVAR/reference/FitCTVAR.md).
 - Methods for class `fitctvar`:
   [`print()`](https://rdrr.io/r/base/print.html),
   [`summary()`](https://rdrr.io/r/base/summary.html) (a tidy data

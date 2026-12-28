@@ -3,6 +3,7 @@
 <url><loc>https://jeksterslab.github.io/approxCTVAR//LICENSE-text.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//LICENSE.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//articles/approxCTVAR.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//articles/fit-ctvar.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//articles/index.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//articles/session.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//articles/transformations.html</loc></url>
@@ -19,6 +20,7 @@
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/coef.fitctvar.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/confint.fitctvar.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/index.html</loc></url>
+<url><loc>https://jeksterslab.github.io/approxCTVAR//reference/plot.fitctvar.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/print.fitctvar.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/summary.fitctvar.html</loc></url>
 <url><loc>https://jeksterslab.github.io/approxCTVAR//reference/vcov.fitctvar.html</loc></url>
