@@ -1,6 +1,6 @@
 year <- 2026
 pkg <- meta$Package
-title <- "Approximate Transformations Between Continuous-Time and Discrete-Time Vector Autoregressive Models"
+title <- "Continuous-Time and Discrete-Time Vector Autoregressive Models"
 author <- c(
   person(
     given = "Ivan Jacob Agaloos",

@@ -30,12 +30,44 @@
                            vcov,
                            beta,
                            psi,
+                           alpha = NULL,
+                           beta_0 = NULL,
                            delta_t,
                            intervals,
                            method,
                            R,
                            boot) {
+  lags <- if (is.list(x = beta)) {
+    beta
+  } else {
+    list(beta)
+  }
   stopifnot(
+    "`beta` must have at least one lag." = length(x = lags) > 0L,
+    "`beta` must be a character matrix, or a list of them." = all(
+      vapply(
+        X = lags,
+        FUN = function(x) {
+          is.matrix(x = x) && (is.character(x = x) || all(is.na(x = x)))
+        },
+        FUN.VALUE = logical(length = 1)
+      )
+    )
+  )
+  beta <- lags[[1]]
+  stopifnot(
+    "Every lag in `beta` must have the same dimensions." = all(
+      vapply(
+        X = lags,
+        FUN = function(x) {
+          identical(
+            x = dim(x = x),
+            y = dim(x = beta)
+          )
+        },
+        FUN.VALUE = logical(length = 1)
+      )
+    ),
     "`coef()` must give a numeric vector." = is.numeric(x = est),
     "`coef()` must give a named vector." = !is.null(x = names(x = est)),
     "`vcov()` must give a numeric matrix." = is.numeric(x = vcov),
@@ -43,8 +75,6 @@
       x = dim(x = vcov),
       y = rep(x = length(x = est), times = 2)
     ),
-    "`beta` must be a character matrix." = is.matrix(x = beta) &&
-      (is.character(x = beta) || all(is.na(x = beta))),
     "`beta` must be square." = nrow(x = beta) == ncol(x = beta),
     "`beta` must have at least one row." = nrow(x = beta) > 0L,
     "`psi` must be a character matrix." = is.matrix(x = psi) &&
@@ -53,6 +83,21 @@
       x = dim(x = psi),
       y = dim(x = beta)
     ),
+    "`alpha` must be `NULL` or a character vector." = is.null(x = alpha) || (
+      is.null(x = dim(x = alpha)) &&
+        (is.character(x = alpha) || all(is.na(x = alpha)))
+    ),
+    "`alpha` must have one element per row of `beta`." =
+      is.null(x = alpha) || length(x = alpha) == nrow(x = beta),
+    "`beta_0` must be `NULL` or a character matrix." =
+      is.null(x = beta_0) || is.matrix(x = beta_0),
+    "`beta_0` must be `NULL` or a matrix of names." =
+      is.character(x = beta_0) || all(is.na(x = beta_0)),
+    "`beta_0` must have the dimensions of `beta`." =
+      is.null(x = beta_0) || identical(
+        x = dim(x = beta_0),
+        y = dim(x = beta)
+      ),
     "`delta_t` must be numeric." = is.numeric(x = delta_t),
     "`delta_t` must have length 1." = length(x = delta_t) == 1L,
     "`delta_t` must be finite." = is.finite(x = delta_t),
@@ -65,8 +110,10 @@
   lower <- lower.tri(x = psi, diag = TRUE)
   needed <- unique(
     x = c(
-      beta[!is.na(x = beta)],
-      psi[lower & !is.na(x = psi)]
+      stats::na.omit(object = unlist(x = lags)),
+      psi[lower & !is.na(x = psi)],
+      alpha[!is.na(x = alpha)],
+      beta_0[!is.na(x = beta_0)]
     )
   )
   missing <- setdiff(x = needed, y = names(x = est))

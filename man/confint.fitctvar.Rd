@@ -4,7 +4,13 @@
 \alias{confint.fitctvar}
 \title{Confidence Intervals Method for an Object of Class `fitctvar`}
 \usage{
-\method{confint}{fitctvar}(object, parm = NULL, level = 0.95, ...)
+\method{confint}{fitctvar}(
+  object,
+  parm = NULL,
+  level = 0.95,
+  route = c("both", "exact", "approximate", "difference"),
+  ...
+)
 }
 \arguments{
 \item{object}{Object of class `fitctvar`.}
@@ -14,6 +20,11 @@ confidence intervals, either a vector of numbers or a vector of names.
 If missing, all quantities are considered.}
 
 \item{level}{The confidence level required.}
+
+\item{route}{Character string.
+`"both"` (default), `"exact"`, `"approximate"`,
+or `"difference"` (approximate minus exact);
+see [summary.fitctvar()].}
 
 \item{...}{additional arguments.}
 }

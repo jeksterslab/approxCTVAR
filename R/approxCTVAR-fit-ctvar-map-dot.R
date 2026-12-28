@@ -32,30 +32,38 @@
 .FitCTVARMap <- function(theta,
                          beta,
                          psi,
+                         alpha = NULL,
+                         beta_0 = NULL,
                          delta_t,
                          intervals,
                          key) {
-  routes <- c("exact", "approximate")
+  routes <- unique(x = key$route)
   mats <- .FitCTVARMatrices(
     theta = theta,
     beta = beta,
-    psi = psi
+    psi = psi,
+    alpha = alpha,
+    beta_0 = beta_0
   )
-  psi_l <- tryCatch(
-    expr = t(x = chol(x = mats$psi)),
-    error = function(e) {
-      NULL
-    }
-  )
+  reduced <- .FitCTVARReduce(mats = mats)
   est <- rep(x = NA_real_, times = nrow(x = key))
   names(x = est) <- key$name
   admissibility <- list()
+  if (!("exact" %in% routes)) {
+    admissibility$exact <- list(
+      stage = "not_available",
+      message = "The exact route is for first-order models.",
+      eigen_drift = NULL,
+      stable = NA,
+      eigen_diffusion = NULL
+    )
+  }
   for (route in routes) {
-    if (is.null(x = psi_l)) {
+    if (!is.na(x = reduced$stage)) {
       result <- list(
         values = NULL,
-        stage = "psi",
-        message = "psi is not positive definite.",
+        stage = reduced$stage,
+        message = reduced$message,
         eigen_drift = NULL,
         stable = NA,
         eigen_diffusion = NULL
@@ -63,8 +71,10 @@
     } else {
       result <- .FitCTVARRoute(
         route = route,
-        beta = mats$beta,
-        psi_l = psi_l,
+        alpha = reduced$alpha,
+        beta = reduced$beta,
+        psi_l = reduced$psi_l,
+        structural = !is.null(x = beta_0),
         delta_t = delta_t,
         intervals = intervals
       )
